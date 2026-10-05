@@ -32,7 +32,7 @@ if [ "$is_main" -eq 0 ]; then
 fi
 
 if [ "$is_main" -eq 1 ]; then
-  reason='main ブランチへの git push は AGENTS.md の運用ルールによりブロックされています。理由: Render は現状ビルドコマンドなしでリポジトリのルートをそのまま配信しており、Render のビルド設定（Build Command=node build.js / Publish Directory=dist）へ切り替える前に main へ push すると、docs/ や AGENTS.md 等の内部ドキュメントが一般公開されてしまいます。main へのマージ・push は、Render 設定切り替えとセットで、必ずユーザーの明示的な合意を得てから実行してください。'
+  reason='main ブランチへの git push は AGENTS.md の運用ルールによりブロックされています。理由: main は本番で、Render が main をビルドして www.momoshita.jp に公開します。作業ブランチから PR を作り、マージはユーザー（りん）が行ってください。'
   jq -n --arg reason "$reason" '{
     systemMessage: ("main へのgit pushをブロックしました: " + $reason),
     hookSpecificOutput: {

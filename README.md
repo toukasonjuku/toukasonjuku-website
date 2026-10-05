@@ -3,15 +3,23 @@
 岡山から、社会を変革する人材を育てる学生団体「桃下村塾」の公式Webサイト一式です。
 
 - **公開URL**: https://www.momoshita.jp
-- **GitHub**: https://github.com/Toukasonjuku-AI/toukasonjuku-website
-- **ホスティング**: Render（Static Site・無料プラン）
+- **GitHub**: https://github.com/toukasonjuku/toukasonjuku-website
+- **ホスティング**: Render（Static Site）
 
 ---
 
 ## 1. これは何か
 
-HTML / CSS / JavaScript だけで作られた1ページ構成のサイトです。
-React などのフレームワークやビルド作業（npm など）は**一切不要**。ファイルを編集して GitHub に push するだけで、Render が自動で本番サイトを更新します。
+HTML / CSS / JavaScript だけで作られた、トップ＋詳細ページのマルチページ構成のサイトです（2026-10-06公開）。
+React などのフレームワークや npm のパッケージは使っていません。全ページ共通のヘッダー・フッターを1か所で管理するため、Node.js の標準機能だけで書いた小さなビルドスクリプト（`build.js`）で、ページの部品を組み立てて `dist/` に完成品を出力します。Render はこの `dist/` を公開しています。
+
+| URL | ページ |
+|---|---|
+| `/` | トップ（各ページの要約） |
+| `/philosophy/` `/origin/` `/mvv/` | 理念・成り立ち・MVV |
+| `/activities/` `/achievements/` | 活動内容・実績 |
+| `/future/` | 今後の展望（OKAYAMA CHALLENGERS SUMMIT） |
+| `/news/` `/news/<記事名>/` | お知らせ一覧・記事 |
 
 ---
 
@@ -19,70 +27,77 @@ React などのフレームワークやビルド作業（npm など）は**一�
 
 ```
 .
-├── index.html          ← ページ本体（文章・写真の指定は全部ここ）
-├── style.css           ← デザイン（色・文字サイズ・レイアウト）
-├── script.js           ← メニュー開閉、スクロール時の動きなど
-├── images/             ← サイトで使う写真・ロゴ・図解
-├── qr/                 ← サイトのQRコード（qr-logo.png / qr-plain.png）
-├── make_qr.py          ← QRコードを再生成するスクリプト
-├── favicon.png 他      ← ブラウザのタブに出る桃アイコン
-├── robots.txt          ← 検索エンジン向けの案内
-├── sitemap.xml         ← 検索エンジン向けのページ一覧
-└── README.md           ← このファイル
+├── src/
+│   ├── pages/            ← ページごとの本文。編集するのは基本ここ
+│   │   ├── index.html         （トップ）
+│   │   ├── philosophy/index.html など （詳細ページ）
+│   │   └── news/<記事名>/index.html   （お知らせ記事）
+│   ├── partials/         ← 全ページ共通の部品（head.html / header.html / footer.html）
+│   ├── style.css         ← デザイン（色・文字サイズ・レイアウト）
+│   └── script.js         ← メニュー開閉、スクロール時の動きなど
+├── images/               ← 写真・ロゴ・図解（ページ別のフォルダに分けて入れる）
+├── build.js              ← src/ を組み立てて dist/ に出力するスクリプト
+├── dist/                 ← build.js の出力（自動生成・Gitには入れない）
+├── qr/ / make_qr.py      ← サイトのQRコードと、その再生成スクリプト
+├── favicon.png 他 / robots.txt / sitemap.xml
+├── docs/                 ← 開発用のドキュメント（計画書・作業ログ等。公開されない）
+└── index.html / style.css / script.js ← 旧1ページ版。今は使っていない（公開されない）
 ```
 
-### ページの構成（index.html の中の順番）
-
-1. Hero（トップの大きい写真とキャッチコピー）
-2. Philosophy（理念）＋ 図解2枚
-3. Origin（成り立ち）
-4. Mission / Vision
-5. Values（5つのバリュー）
-6. Activities（活動内容）
-7. Achievements（実績5件）
-8. Future（今後の展望）
-9. Contact（Email / Instagram）
+各ページのファイル先頭にある `<!--meta ... -->` の部分が、そのページの検索結果用のタイトル・説明文です。
 
 ---
 
 ## 3. ローカルで確認する方法
 
-このフォルダを開いた状態で、ターミナル（コマンドプロンプト）で以下を実行します。
+Node.js が必要です（追加のインストールは不要）。このフォルダで次を実行します。
 
 ```bash
-py -m http.server 5173
+node build.js                                   # dist/ にサイトを組み立てる
+python3 -m http.server 5173 --directory dist    # 確認用のサーバーを起動
 ```
 
-その後ブラウザで `http://localhost:5173/` を開くと、編集中のサイトが見られます。
-※ `index.html` をダブルクリックで直接開いてもだいたい見られますが、簡易サーバー経由のほうが本番に近い表示になります。
+ブラウザで `http://localhost:5173/` を開くと、編集中のサイトが見られます。ファイルを直したら、もう一度 `node build.js` を実行してから再読み込みしてください。
 
 ---
 
 ## 4. 変更を本番サイトに反映する方法
 
-```bash
-git add -A
-git commit -m "変更内容のメモ"
-git push
-```
+`main` ブランチの内容がそのまま本番になります。直接 `main` にpushせず、作業用のブランチからPRを出してマージする運用にしています。
 
-push すると Render が自動で検知し、**1〜2分で https://www.momoshita.jp に反映**されます。特別なデプロイ作業は不要です。
+1. 作業用のブランチを作って編集・コミットし、GitHubにpushする
+2. GitHubでPRを作り、内容を確認してマージする
+3. Render が `main` の更新を検知し、`node build.js` を実行して `dist/` を公開する（数分）
+
+> **2026-10-06時点の注意**: RenderとGitHubの連携が切れているため、3は自動で動きません。マージ後に Render の画面で **Manual Deploy → Deploy latest commit** を押してください。Renderの設定から `toukasonjuku` 組織にRenderのGitHubアプリを入れ直すと、自動に戻ります。
+
+Renderの設定は次のとおりです（変更しないこと）。
+
+| 項目 | 値 |
+|---|---|
+| Build Command | `node build.js` |
+| Publish Directory | `dist` |
+
+表示がおかしくなったときは、Render の Events から前回のデプロイを選んで **Rollback** すると元に戻せます。
 
 ---
 
 ## 5. よくある編集作業
 
 ### 文章を変えたい
-`index.html` の該当箇所を書き換えるだけです。
+`src/pages/` の該当ページを書き換えます。トップは各ページの要約なので、詳細ページの文言を変えたときはトップ（`src/pages/index.html`）の同じ箇所も合わせて直してください。
+
+### お知らせを追加したい
+`src/pages/news/<英語の記事名>/index.html` を作り、`src/pages/news/index.html`（一覧）とトップのお知らせ欄に1行追加します。`sitemap.xml` にもURLを追加してください。
 
 ### 写真を差し替えたい
-1. 新しい写真を `images/` フォルダに入れる
-2. `index.html` の `<img src="images/○○.jpg">` の部分を新しいファイル名に変更
+1. 新しい写真を `images/` のページ別フォルダに入れる
+2. ページの `<img src="/images/○○/△△.jpg">` を新しいファイル名に変える
 
-**注意**: 同じファイル名のまま中身だけ差し替えると、ブラウザが古い写真をキャッシュして表示し続けることがあります。その場合は `index.html` 側で `images/○○.jpg?v=2` のように末尾に `?v=2`（数字は変えるたびに増やす）を付けると、確実に新しい写真が表示されます。
+**注意**: 同じファイル名のまま中身だけ差し替えると、ブラウザが古い写真を表示し続けることがあります。その場合は `△△.jpg?v=2` のように末尾に `?v=数字` を付けてください（変えるたびに数字を増やす）。
 
 ### 色やデザインを変えたい
-`style.css` の冒頭にある `:root { }` の中で、サイト全体の色をまとめて管理しています。
+`src/style.css` の冒頭の `:root { }` で、サイト全体の色をまとめて管理しています。
 
 | 変数名 | 用途 |
 |---|---|
@@ -90,21 +105,23 @@ push すると Render が自動で検知し、**1〜2分で https://www.momoshit
 | `--c-deep` | 見出しなどの濃い文字色 |
 | `--c-tech` / `--c-tech-mid` | 背景の方眼・回路グラフィックの紺色 |
 
-CSSを編集したときは、`index.html` の `<link rel="stylesheet" href="style.css?v=20260717">` の数字（日付）を更新すると、閲覧者に確実に新しいデザインが反映されます。
+CSSを編集したときは、`src/partials/head.html` の `style.css?v=○○` の値を新しくすると、閲覧者に確実に新しいデザインが届きます。
 
 ---
 
 ## 6. 運用まわりのアカウント情報
 
-| サービス | 用途 | アカウント |
+| サービス | 用途 | アカウント・状態 |
 |---|---|---|
-| GitHub | ソースコード管理 | Toukasonjuku-AI（団体アカウント） |
-| Render | サイトの公開・自動デプロイ | 同上のGitHubアカウントで連携 |
-| Google Search Console | 検索結果の管理・順位確認 | 登録済み（sitemap送信済み） |
+| GitHub | ソースコード管理 | 組織 `toukasonjuku`（旧名 `Toukasonjuku-AI`。Renderの画面には旧名で表示される） |
+| Render | サイトの公開 | Static Site `toukasonjuku-website`。2026-10-06時点で「Payment failed（支払い失敗）」の警告あり・GitHub連携が切れている |
+| Google Search Console | 検索結果の管理・順位確認 | 2026-10-06、団体のGoogleアカウントで `https://www.momoshita.jp/` を登録し直した。以前の登録アカウントは不明 |
 | 独自ドメイン | www.momoshita.jp | 取得済み・Renderに接続済み |
 
+パスワードなどの秘密情報は、このファイルにもNotionにも書かないでください。
+
 ### SEOについて
-`index.html` の `<head>` 内に、検索結果に出るタイトル・説明文、SNSでシェアしたときのサムネイル設定（OGP）、構造化データ（JSON-LD）が入っています。文章を大きく変えたときは、ここも合わせて更新すると検索結果の表示も揃います。
+検索結果に出るタイトル・説明文は各ページ先頭の `<!--meta-->` に、SNSでシェアしたときのサムネイル（OGP）と構造化データ（JSON-LD）は `src/partials/head.html` にあります。ページを増やしたら `sitemap.xml` にも追加してください。
 
 ---
 
@@ -115,7 +132,7 @@ CSSを編集したときは、`index.html` の `<link rel="stylesheet" href="sty
 - `qr-logo.png` … 中央に桃ロゴ入り（チラシ・ポスター向け）
 - `qr-plain.png` … シンプルな黒のみ（小さく印刷する場合向け）
 
-どちらもスキャン動作確認済みです。印刷するときは**2cm四方以上**を目安にしてください。
+印刷するときは**2cm四方以上**を目安にしてください。
 URLが変わった場合は `make_qr.py` の中の `URL` を書き換えて実行すれば作り直せます（`pip install qrcode pillow` が必要）。
 
 ---

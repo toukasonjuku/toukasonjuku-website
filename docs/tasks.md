@@ -67,8 +67,8 @@
 | お知らせ記事：那須学長と語る HALLOWEEN PARTY の開催報告 | 進行中 | 2026-12-26りんの指示。特設サイト（ https://okayama-u-halloween.momoshita.jp/ のトップと開催レポート）をもとに `/news/halloween-party-2026/`（2026.10.28）を作成。写真は同サイトの4枚。お知らせ一覧・トップの最新3件・`sitemap.xml` に追加。りんのレビュー待ち |
 | お知らせ記事：岡大おいとまハッカソンの開催報告（2026-12-28 仮置きの欄を外した短い版にして公開可に。詳細は特設サイトの更新後に追記） | 進行中 | 2026-12-26りんの指示。`/news/oitoma-hackathon-2026-report/`（2026.10.16）の型だけ作成し、お知らせ一覧・トップの最新3件・`sitemap.xml` に追加。中身は特設サイトの更新後に追記。`[要確認]`: 参加人数・チーム数、受賞チーム、各作品、当日の様子、写真。**中身が入るまで公開しない（pushに注意）** |
 | 画像・写真素材の整理(各ページ用) | 完了 | 2026-10-05完了（`ec6e731`）。`images/`をページ別サブフォルダへ移動し、参照パスを更新。`tech.jpg`は未使用だが残す。振り分けルールは`content-plan.md`「3.」 |
-| sitemap.xml / SEO設定のマルチページ対応 | 進行中 | 2026-10-05着手。全ページの説明文を統一ルールで書き直し、`sitemap.xml`をお知らせ記事2件を含む10ページに更新。2026-10-05、りんの「編集は一旦完了」を受けてコミット |
-| Render上での動作確認・デプロイ | 未着手 | ★`main`マージ前に必ずBuild Command/Publish Directory切替が必要（下記参照） |
+| sitemap.xml / SEO設定のマルチページ対応 | 完了 | 2026-10-05、全ページの説明文を統一ルールで書き直し、`sitemap.xml`をお知らせ記事2件を含む10ページに更新。2026-10-06、本番公開。団体のGoogleアカウントでSearch Consoleに登録し直し（確認タグをPR #2で追加）、`sitemap.xml`を送信 |
+| Render上での動作確認・デプロイ | 完了 | 2026-10-06、RenderのBuild Command=`node build.js` / Publish Directory=`dist` に切り替え、PR #1をマージして手動デプロイ。全10ページ200・`/docs/`等の内部ファイルは404を本番で確認。**残課題**: RenderのGitHub連携が切れていて自動デプロイが動かない（`toukasonjuku`組織にRenderのGitHubアプリ未インストール）／Renderに「Payment failed」の警告（前任者に確認中） |
 | Activities・Achievementsの項目を入れ替える | 進行中 | 2026-12-22りんの指示。道場（ビジネス）は月曜・（TEC）は水曜。「イベント・コラボレーション」をやめ、OUパレット（通年）・プレゼン練習会（不定期）を追加。トップのActivitiesのカードは `/activities/#id` へのリンク。2026-12-26、岡大おいとまハッカソンと学長と語るハロウィーンパーティーはAchievementsへ移した。Achievementsは協生農法PJを削除、「AIワークショップ」「高校出張ワークショップ」に改名、全カードに写真。りんのレビュー待ち |
 | トップのActivities・Achievementsを横に流れる表示にする（JAF Mate型） | 進行中 | 2026-10-05りんが決定・実装済み・りんのレビュー待ち。自動切り替え5秒、外部ライブラリなし（`src/script.js`）。詳細ページの一覧は対象外 |
 | 公開前最終チェック | 未着手 | |
@@ -88,10 +88,11 @@
 
 ### 本番反映（要事前確認・本番影響あり）
 
-- [ ] Render Dashboardの Build Command / Publish Directory 変更（`node build.js` / `dist`）
-- [ ] **上記の切り替え前に `feature/multipage-restructure` を `main` にマージ・pushしない。**現状Renderはビルドコマンドなしでリポジトリのルートをそのまま配信しているため、切り替え前にマージすると `docs/`（Notion計画情報含む）・`CLAUDE.md`・`AGENTS.md`・`build.js`・`src/`配下が一般公開URLでそのまま閲覧可能になってしまう
-- [ ] `main` へのマージ・push（Render設定切り替えとセットで、ユーザーの明示的な合意のもとで実施）
-- [ ] デプロイ後、クリーンURLが自動で機能するか実機確認。動かなければリライトルール追加
+- [x] Render Dashboardの Build Command / Publish Directory 変更（`node build.js` / `dist`）（2026-10-06）
+- [x] `main` へのマージ（PR #1、2026-10-06、りんがマージ）→ Renderで手動デプロイ
+- [x] デプロイ後、クリーンURLの確認（`/philosophy/` も `/philosophy` も200。リライトルール不要）（2026-10-06）
+- [ ] RenderのGitHub連携の復旧（自動デプロイを戻す）
+- [ ] Renderの「Payment failed」の解消（前任者・アカウントの持ち主の対応が必要）
 
 ---
 

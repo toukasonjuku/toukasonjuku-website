@@ -49,9 +49,10 @@
 
 - **AIが編集を行った作業単位（意味のあるまとまりが完了するたび）ごとに、確認を挟まず自動で `docs/worklog.md` の先頭にエントリを追記し、`git add` + `git commit` を実行する。**worklog追記とコミットは同じコミットに含める。書式は `docs/worklog.md` 冒頭のテンプレート通り（タスクID併記・証跡=コミットSHAと確認内容・次にやること）
 - **push は自動化しない。** リモートへの反映（`git push`）は、その都度ユーザーに確認してから行う
-- **`main` へのマージ・push は特に慎重に。** Render は現状ビルドコマンドなしでリポジトリのルートをそのまま配信している。もし **Renderのビルド設定（Build Command=`node build.js` / Publish Directory=`dist`）へ切り替える前** に、作業ブランチを `main` にマージ・pushすると、`docs/`（Notionの計画情報を含む）・`CLAUDE.md`・`AGENTS.md`・`build.js`・`src/` 配下のページ断片が `www.momoshita.jp/docs/tasks.md` のようなURLでそのまま一般公開されてしまう。**`main`へのマージは、Renderのビルド設定切り替えとセットで、かつユーザーの明示的な合意のもとで行うこと**
-- 現在の作業ブランチは `feature/multipage-restructure`。マルチページ化が完成し、Render設定の切り替えも整うまでは `main` にマージしない
-- **安全装置**: `main` を対象にした `git push` は `.claude/settings.json` のhookで技術的にもブロックされている。解除が必要な場合はプロジェクトオーナーに相談する
+- **`main` は本番。** `main` の内容が Render で `node build.js` → `dist/` として公開される（2026-10-06〜。Build Command=`node build.js` / Publish Directory=`dist`）。AIは `main` へ直接pushしない。作業ブランチを切ってコミットし、push（要確認）→ PR作成 → **マージはりんが行う**
+- Renderのビルド設定（Build Command / Publish Directory）を変えると、`docs/`・`CLAUDE.md`・`AGENTS.md`・`src/` 等が一般公開されるおそれがある。変更する場合は必ずりんの合意を得る
+- 2026-10-06時点でRenderのGitHub連携が切れており、マージしても自動デプロイされない。マージ後にりんがRenderで Manual Deploy → Deploy latest commit を押す必要がある（連携を直したらこの行を削除する）
+- **安全装置**: `main` を対象にした `git push` は `.claude/settings.json` のhook（`.claude/hooks/block-main-push.sh`）で技術的にもブロックされている。このhookはコマンド中の「main」という語に反応するため、PR作成（`gh pr create --base main`）なども止まることがある。**hookを回避する書き方（文字列のエンコード等）はしない。** 止まった操作が必要なら、りんに実行を頼むか、事前に確認を取る。解除が必要な場合はプロジェクトオーナーに相談する
 
 ## タスク管理
 
