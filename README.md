@@ -63,6 +63,8 @@ python3 -m http.server 5173 --directory dist    # 確認用のサーバーを起
 
 ## 4. 変更を本番サイトに反映する方法
 
+追加・修正の頼み方と、人とAIの分担は [`docs/update-guide.md`](docs/update-guide.md)（追加事項の更新の仕方）にまとめています。
+
 `main` ブランチの内容がそのまま本番になります。直接 `main` にpushせず、作業用のブランチからPRを出してマージする運用にしています。
 
 1. 作業用のブランチを作って編集・コミットし、GitHubにpushする

@@ -59,6 +59,7 @@ python3 -m http.server 5173 --directory dist    # → http://localhost:5173/
     ├── content-plan.md   ← マルチページ化の計画書（URL構成・ページ別コンテンツ・スケジュール等）
     ├── content-authoring.md ← ページ執筆のルール・チェックリスト（英語版の足し方も）
     ├── english-glossary.md ← 英語版の用語集（訳語と、その根拠・確認状況）
+    ├── update-guide.md   ← 追加事項の更新の仕方（公開後の追加・修正の流れ、人とAIの分担）
     ├── worklog.md        ← 作業ログ（コミットごとに先頭へ追記・運用必須）
     └── prompts/          ← 実装着手用プロンプト（例: top-page-implementation.md）
 ```

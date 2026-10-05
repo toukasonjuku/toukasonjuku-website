@@ -25,6 +25,8 @@
 
 ## ワークフロー（ページ追加の基本サイクル）
 
+公開後（2026-10-06〜）の追加・修正の流れ（PR作成・マージ・デプロイまで）は [`docs/update-guide.md`](docs/update-guide.md) を参照。
+
 1. `docs/tasks.md` で対応するスコープを確認する
 2. `docs/content-plan.md` の該当ページ構成に沿って1ページ分を実装する。執筆の具体的なルール・チェックリストは [`docs/content-authoring.md`](docs/content-authoring.md) に従う
 3. `node build.js` でローカル検証する
