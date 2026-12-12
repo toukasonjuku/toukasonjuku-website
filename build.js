@@ -61,6 +61,24 @@ function fillTemplate(template, values) {
   });
 }
 
+function buildRedirect(meta, body) {
+  if (!/^\/#[-a-zA-Z0-9_]+$/.test(meta.redirect)) {
+    throw new Error(`トップページ内の移動先を指定してください: ${meta.redirect}`);
+  }
+  return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${meta.title}</title>
+<link rel="canonical" href="${meta.canonical}" />
+<meta http-equiv="refresh" content="0; url=${meta.redirect}" />
+</head>
+<body>${body}</body>
+</html>
+`;
+}
+
 // --- ページのビルド ---
 const pageFiles = findPages(SRC_PAGES);
 if (pageFiles.length === 0) {
@@ -79,7 +97,7 @@ for (const pageFile of pageFiles) {
     OG_DESCRIPTION: meta.ogDescription || meta.description || "",
   });
 
-  const html = `<!DOCTYPE html>
+  const html = meta.redirect ? buildRedirect(meta, body) : `<!DOCTYPE html>
 <html lang="ja">
 <head>
 ${head}
