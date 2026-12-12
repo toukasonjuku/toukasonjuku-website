@@ -123,6 +123,7 @@ ${footerHtml}
 const staticCopies = [
   ["src/style.css", "style.css"],
   ["src/script.js", "script.js"],
+  ["src/philosophy.js", "philosophy.js"],
   ["images", "images"],
   ["qr", "qr"],
   ["favicon.ico", "favicon.ico"],

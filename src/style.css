@@ -2123,23 +2123,49 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   --ph-sticky-top: clamp(24px, 9vh, 96px);
   background: var(--ph-paper);
   overflow: clip;
-  padding-block: clamp(64px, 9vw, 132px);
+  padding-bottom: clamp(64px, 9vw, 132px);
 }
 .philosophy-inner { max-width: 1280px; }
 .philosophy-intro {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(20px, 4vw, 64px);
-  padding-bottom: clamp(36px, 6vw, 80px);
-  border-bottom: 1px solid var(--c-line);
+  align-items: center;
+  min-height: clamp(610px, 78svh, 855px);
+  background: var(--ph-navy);
+  color: var(--ph-ivory);
+  overflow: clip;
+}
+.philosophy-intro-image, .philosophy-intro::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.philosophy-intro-image {
+  object-fit: cover;
+  object-position: center 61%;
+  transform: scale(1.23);
+  transform-origin: left 57%;
+  z-index: -2;
+}
+.philosophy-intro::after {
+  background:
+    linear-gradient(90deg, rgba(12,16,30,.92), rgba(12,16,30,.78) 36%, rgba(12,16,30,.17) 76%, transparent),
+    linear-gradient(0deg, rgba(12,16,30,.57), transparent 30%);
+  z-index: -1;
+  content: "";
+}
+.philosophy .philosophy-intro-copy {
+  width: 100%;
+  padding-block: clamp(56px, 9vw, 116px);
 }
 .philosophy-kicker {
   display: flex;
   align-items: center;
   gap: .9rem;
   margin-bottom: 14px;
-  color: var(--ph-plum);
+  color: var(--ph-rose);
   font: 600 clamp(1.25rem, 2.3vw, 1.8rem)/1 var(--f-en);
   letter-spacing: .14em;
 }
@@ -2150,20 +2176,22 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   content: "";
 }
 .philosophy-intro h2 {
-  color: var(--ph-navy);
+  color: var(--ph-ivory);
   font-size: clamp(2rem, 5.4vw, 4.85rem);
   font-weight: 700;
   letter-spacing: -.035em;
   line-height: 1.25;
 }
-.philosophy-intro h2 span { color: var(--ph-plum); }
+.philosophy-intro h2 span, .philosophy-intro-text em { color: var(--ph-rose); }
 .philosophy-intro-text {
-  max-width: 29em;
-  margin-bottom: .25em;
-  color: var(--c-ink-soft);
-  font-size: clamp(.98rem, 1.45vw, 1.17rem);
-  line-height: 2.08;
+  max-width: 37em;
+  margin-top: 24px;
+  color: var(--ph-ivory);
+  font-size: clamp(.94rem, 1.3vw, 1.08rem);
+  line-height: 1.9;
 }
+.philosophy-intro-text p + p { margin-top: .8em; }
+.philosophy-intro-lead { font-size: 1.1em; font-weight: 600; }
 .philosophy-mobile-break, .philosophy-short-label { display: none; }
 .philosophy-feature { margin-top: clamp(40px, 6vw, 76px); }
 .philosophy-feature-story { margin-top: clamp(64px, 10vw, 140px); }
@@ -2372,7 +2400,12 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 .philosophy-links a { min-height: 44px; }
 
 @media (max-width: 720px) {
-  .philosophy-intro, .philosophy-model, .philosophy-essay { grid-template-columns: minmax(0, 1fr); }
+  .philosophy-model, .philosophy-essay { grid-template-columns: minmax(0, 1fr); }
+  .philosophy-intro { min-height: max(640px, 91svh); align-items: end; }
+  .philosophy-intro-image { object-position: 44% center; transform: none; }
+  .philosophy-intro::after {
+    background: linear-gradient(0deg, rgba(12,16,30,.94), rgba(12,16,30,.77) 63%, rgba(12,16,30,.25));
+  }
   .philosophy-mobile-break { display: initial; }
   .philosophy-intro h2 { font-size: clamp(2.1rem, 8.45vw, 3.65rem); }
   .philosophy-model-scene { min-height: 205px; }
@@ -2386,4 +2419,99 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   .philosophy-rotate { justify-content: flex-end; width: 100%; }
   .philosophy-rotate input { width: min(36vw, 150px); }
   .philosophy-links { justify-content: flex-start; }
+}
+
+/* Scroll is linked only after the controls are ready. The static HTML works on its own. */
+.philosophy-track.is-scroll-driven::after {
+  height: clamp(420px, 74vh, 680px);
+  display: block;
+  content: "";
+}
+.philosophy-track[data-philosophy-track="story"].is-scroll-driven::after {
+  height: clamp(355px, 59vh, 580px);
+}
+.philosophy-track.is-scroll-driven .philosophy-card {
+  position: sticky;
+  top: var(--ph-sticky-top);
+}
+.philosophy-track.is-interactive .philosophy-model { min-height: clamp(340px, 48vh, 426px); }
+.philosophy-track.has-pyramid .philosophy-static-model { display: none; }
+.philosophy-track.has-pyramid .philosophy-canvas { display: block; cursor: grab; touch-action: pan-y; }
+.philosophy-track.has-pyramid .philosophy-canvas:active { cursor: grabbing; }
+.philosophy-track.is-interactive .philosophy-story-copy { min-height: 108px; }
+.philosophy-track.is-interactive .philosophy-story-art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent calc(var(--story-reveal, 28%) - 8%), rgba(252,248,242,.87) calc(var(--story-reveal, 28%) + 11%));
+  content: "";
+  pointer-events: none;
+}
+.philosophy-track[data-stage="3"] .philosophy-story-art::after { opacity: 0; }
+.philosophy-story-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+}
+.philosophy-story-lights i {
+  position: absolute;
+  left: 90.45%;
+  width: clamp(6px, 1vw, 12px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ph-rose);
+  box-shadow: 0 0 18px 7px var(--ph-rose);
+  transform: translate(-50%, -50%);
+}
+.philosophy-story-lights i:nth-child(1) { top: 18.2%; }
+.philosophy-story-lights i:nth-child(2) { top: 41.5%; }
+.philosophy-story-lights i:nth-child(3) { top: 64.4%; }
+.philosophy-story-lights i:nth-child(4) { top: 85.8%; }
+.philosophy-track[data-stage="3"] .philosophy-story-lights { opacity: 1; }
+.philosophy-track[data-stage="3"] .philosophy-story-lights i {
+  animation: philosophy-light .8s var(--ease) both;
+}
+.philosophy-track[data-stage="3"] .philosophy-story-lights i:nth-child(2) { animation-delay: .12s; }
+.philosophy-track[data-stage="3"] .philosophy-story-lights i:nth-child(3) { animation-delay: .24s; }
+.philosophy-track[data-stage="3"] .philosophy-story-lights i:nth-child(4) { animation-delay: .36s; }
+@keyframes philosophy-light {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  62% { opacity: .9; transform: translate(-50%, -50%) scale(1.3); }
+  100% { opacity: .43; transform: translate(-50%, -50%) scale(.75); }
+}
+@media (max-width: 720px) {
+  .philosophy { --ph-sticky-top: clamp(14px, 4vh, 30px); }
+  .philosophy-track.is-interactive .philosophy-model {
+    min-height: 0;
+    grid-template-rows: clamp(190px, 30svh, 265px) minmax(190px, auto);
+    align-items: center;
+  }
+  .philosophy-track.has-pyramid .philosophy-model-scene { min-height: 0; }
+  .philosophy-track.is-interactive .philosophy-model-copy { min-height: 184px; }
+  .philosophy-track.is-interactive .philosophy-skills { margin-top: 10px; gap: 8px 10px; }
+  .philosophy-track.is-interactive .philosophy-practice { margin-top: 10px; }
+  .philosophy-track.is-interactive .philosophy-card-controls { gap: 4px; }
+  .philosophy-track.is-interactive .philosophy-story-art { aspect-ratio: 1.13; }
+  .philosophy-track.is-interactive .philosophy-story-art img {
+    width: 275%;
+    top: -36%;
+    left: var(--story-x, 9%);
+    transition: left .55s var(--ease);
+  }
+  .philosophy-track[data-stage="1"] { --story-x: -46%; }
+  .philosophy-track[data-stage="2"] { --story-x: -116%; }
+  .philosophy-track[data-stage="3"] { --story-x: -175%; }
+  .philosophy-track.is-interactive .philosophy-story-art::after {
+    background: linear-gradient(90deg, var(--ph-art-paper), transparent 12%, transparent 91%, var(--ph-art-paper));
+  }
+  .philosophy-story-lights i { left: 73.74%; }
+  .philosophy-story-lights i:nth-child(1) { top: 23%; }
+  .philosophy-story-lights i:nth-child(2) { top: 47.5%; }
+  .philosophy-story-lights i:nth-child(3) { top: 71.6%; }
+  .philosophy-story-lights i:nth-child(4) { top: 94.3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-track.is-interactive .philosophy-story-art img { transition: none; }
+  .philosophy-track[data-stage="3"] .philosophy-story-lights i { animation: none; opacity: .43; }
 }
