@@ -34,7 +34,7 @@ React などのフレームワークやビルド作業（npm など）は**一�
 ### ページの構成（index.html の中の順番）
 
 1. Hero（トップの大きい写真とキャッチコピー）
-2. Philosophy（理念）＋ 図2つ（3Dピラミッドと4場面の線画。動きは `src/philosophy.js`）
+2. Philosophy（理念）＋ 4場面の線画（動きは `src/philosophy.js`）
 3. Origin（成り立ち）
 4. Mission / Vision
 5. Values（5つのバリュー）

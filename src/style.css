@@ -712,15 +712,10 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-mute);
 }
 
-/* ---- トップの理念：2つの図と本文 ---- */
+/* ---- トップの理念：図と本文 ---- */
 .philosophy{
   --phil-line:#1f2d55;        /* 線画の紺 */
   --phil-coral:#ef7a66;       /* 線画のコーラル（scene-N-line.svg と同じ色） */
-  /* ピラミッドの面。-dk は光の当たらない側（philosophy.js が面の向きに応じて混ぜる） */
-  --phil-base:#f6eedc;  --phil-base-dk:#dccfae;
-  --phil-ai:#fbe6ea;    --phil-ai-dk:#e5a9b4;
-  --phil-tr:#e9ecf4;    --phil-tr-dk:#b3bcd1;
-  --phil-cap:#b3475a;   --phil-cap-dk:#7d1526;
 }
 /* セクションが長いので、回路の模様は冒頭の本文のまわりだけに敷く */
 .philosophy .deco-nodes{height:min(1000px, 100%)}
@@ -755,111 +750,6 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 .phil-essay p + h4{margin-top:34px}
 .phil-essay p + p{margin-top:1.2em}
 .phil-essay strong{color:var(--c-deep);font-weight:700}
-
-/* 図1：ピラミッド。JSが動くまでは、各層の文言をそのまま3列で見せる */
-.pyramid{max-width:1200px;margin:clamp(28px, 3vw, 44px) auto 0}
-.pyramid-goal{
-  text-align:center;
-  font-size:clamp(23px, 2.6vw, 34px);
-  font-weight:700;
-  letter-spacing:.06em;
-  color:var(--c-accent);
-}
-.pyramid-scene svg{
-  display:block;width:100%;height:auto;
-  cursor:grab;
-  touch-action:pan-y;
-  user-select:none;-webkit-user-select:none;
-}
-.pyramid-scene svg:active{cursor:grabbing}
-.pyramid-scene text{font-family:var(--f-jp);fill:var(--c-ink)}
-.pyramid-scene .t-title{font-weight:700;fill:var(--c-deep)}
-.pyramid-scene .t-ai{fill:var(--c-accent)}
-.pyramid-scene .t-tr{fill:var(--c-tech)}
-.pyramid-scene .t-item{font-weight:500}
-.pyramid-scene path{fill:none;stroke-width:1.5}
-.pyramid-scene path.b-ai{stroke:var(--c-peach-dk)}
-.pyramid-scene path.b-tr{stroke:var(--c-tech-mid)}
-.pyramid-scene circle.b-ai{fill:var(--c-peach-dk)}
-.pyramid-scene circle.b-tr{fill:var(--c-tech-mid)}
-.pyramid-scene path.guide{stroke:var(--c-tech-soft);stroke-width:1;stroke-dasharray:3 6}
-.pyramid-scene polygon{stroke:var(--phil-line);stroke-linejoin:round}
-.pyramid-scene .shadow{fill:var(--phil-line);stroke:none}
-.pyramid-views{
-  display:flex;justify-content:center;
-  margin-top:clamp(14px, 1.6vw, 22px);
-}
-.pyramid-views[hidden]{display:none}
-.pyramid-views button{
-  min-height:46px;
-  padding:8px clamp(12px, 2vw, 26px);
-  border:1px solid var(--c-peach);
-  background:var(--c-bg);
-  color:var(--c-deep);
-  font-family:var(--f-jp);
-  font-size:15px;font-weight:600;
-  letter-spacing:.06em;
-  cursor:pointer;
-  transition:background .35s var(--ease), color .35s var(--ease);
-}
-.pyramid-views button + button{border-left:0}
-.pyramid-views button:hover{background:var(--c-peach-lt)}
-.pyramid-views button[aria-pressed="true"]{background:var(--c-peach-dk);border-color:var(--c-peach-dk);color:var(--c-bg)}
-.pyramid-views button:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px;position:relative;z-index:1}
-.pyramid-layers{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:28px 40px;
-  margin-top:28px;
-}
-.pyramid-layer h4{font-size:19px;line-height:1.6;color:var(--c-deep)}
-.pyramid-layer dt{margin-top:12px;font-size:13px;color:var(--c-ink-soft)}
-.pyramid-layer dd{font-size:15.5px;line-height:1.9;word-break:auto-phrase}
-@media (min-width:901px){
-  /* 図の中に同じ文言を描くので、元の一覧は読み上げ用に残して画面からは隠す */
-  .pyramid.is-live .pyramid-layers{
-    position:absolute;width:1px;height:1px;margin:-1px;
-    overflow:hidden;clip-path:inset(50%);white-space:nowrap;
-  }
-}
-@media (max-width:900px){
-  .pyramid-scene{max-width:460px;margin:0 auto}
-  .pyramid-layers{grid-template-columns:1fr;gap:18px;max-width:460px;margin:24px auto 0}
-  .pyramid-layer h4{display:flex;align-items:center;gap:10px}
-  /* 図のどの段かを示す色見本 */
-  .pyramid-layer h4::before{
-    content:"";flex:none;width:16px;height:16px;
-    border:1px solid var(--phil-line);
-    background:var(--phil-base);
-  }
-  .pyramid-layer[data-layer="ai"] h4::before{background:var(--phil-ai)}
-  .pyramid-layer[data-layer="transferable"] h4::before{background:var(--phil-tr)}
-  /* 選んだ面の文言だけを見せる */
-  /* 3つの面の文言を同じ場所に重ね、高さを一番長いものにそろえる（切り替えても下が動かない） */
-  .pyramid.is-live dl{display:grid}
-  .pyramid.is-live dt{display:none}
-  .pyramid.is-live dl > div{
-    grid-area:1 / 1;
-    display:flex;flex-wrap:wrap;align-content:flex-start;
-    padding:4px 0 0 26px;
-    visibility:hidden;
-  }
-  .pyramid.is-live[data-view="what"] dl > [data-view="what"],
-  .pyramid.is-live[data-view="where"] dl > [data-view="where"],
-  .pyramid.is-live[data-view="why"] dl > [data-view="why"]{
-    visibility:visible;
-    animation:fadeIn .6s var(--ease) both;
-  }
-  /* 項目の頭に小さな点を付けて並べる（折り返しても区切りが行頭に来ない） */
-  .pyramid.is-live dd{display:inline-flex;align-items:center;gap:.45em;margin-right:1.1em}
-  .pyramid.is-live dd::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--c-peach-dk)}
-  .pyramid.is-live [data-view="why"] dd::before{display:none}
-  .pyramid-views button{flex:1 1 0;padding-inline:4px;font-size:13px;letter-spacing:0}
-}
-/* 狭い画面では「何を／どこで／なぜ」だけにして1行に収める */
-@media (max-width:440px){
-  .pyramid-views .pv-more{display:none}
-}
 
 /* 図2：4場面の線画。列の幅は場面ごとの絵の幅（1と2は吹き出しと机が重なる分だけ食い込む） */
 .story{
