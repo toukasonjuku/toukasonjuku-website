@@ -1080,6 +1080,15 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   transition:transform 1.2s var(--ease);
 }
 .activity-row:hover .activity-img img{transform:scale(1.05)}
+/* 写真がまだない活動は文字だけの行にする（実績の no-img カードと同じく、上に短い桃色の線） */
+.activity-row.no-img{grid-template-columns:minmax(0, 46em)}
+.activity-row.no-img .activity-text::before{
+  content:"";
+  display:block;
+  width:54px;height:3px;
+  background:linear-gradient(90deg, var(--c-peach), var(--c-peach-dk));
+  margin-bottom:28px;
+}
 .activity-tag{
   display:inline-block;
   font-family:var(--f-en);
