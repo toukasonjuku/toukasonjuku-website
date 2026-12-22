@@ -237,11 +237,12 @@ ogDescription: AIとビジネスを実践的に学ぶ、岡山発の学生団体
       </h2>
     </div>
 
-    <!-- 実績と同じカード形式（ach-* のスタイルを共用）。項目は /activities/ と同じ8つ、本文は各項目の最初の一文。写真のない項目は no-img -->
+    <!-- 実績と同じカード形式（ach-* のスタイルを共用）。項目は /activities/ と同じ8つ、本文は各項目の最初の一文。
+         カードは /activities/ の同じ項目（#id）へのリンク。リンクなので is-link を付けてホバー演出を戻している -->
     <!-- 横に流れるカード（JAF Mate型）。script.js が .is-carousel を付けて矢印・自動切り替えを足す。JSが無い環境ではふつうのカード一覧のまま -->
     <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="活動内容">
       <div class="ach-grid carousel-track">
-        <article class="ach-card">
+        <a href="/activities/#dojo-business" class="ach-card is-link">
           <div class="ach-img">
             <img src="/images/activities/activity-01.jpg" alt="ももした道場（ビジネス）の様子" loading="lazy" />
           </div>
@@ -251,8 +252,8 @@ ogDescription: AIとビジネスを実践的に学ぶ、岡山発の学生団体
             <p class="ach-sub">週1回・月曜日</p>
             <p class="ach-text">AI活用・イベント企画・プロジェクト運営などを、実践を通して学ぶ場。</p>
           </div>
-        </article>
-        <article class="ach-card">
+        </a>
+        <a href="/activities/#dojo-tech" class="ach-card is-link">
           <div class="ach-img">
             <img src="/images/activities/dojo-tech.jpg" alt="ももした道場（TEC）で、ノートPCを囲んで学ぶメンバーの様子" loading="lazy" />
           </div>
@@ -262,8 +263,8 @@ ogDescription: AIとビジネスを実践的に学ぶ、岡山発の学生団体
             <p class="ach-sub">週1回・水曜日</p>
             <p class="ach-text">AI・プログラミングなど、これからの時代に必要なテクノロジーを実践的に学ぶ場。</p>
           </div>
-        </article>
-        <article class="ach-card">
+        </a>
+        <a href="/activities/#meeting" class="ach-card is-link">
           <div class="ach-img">
             <img src="/images/activities/activity-02.jpg" alt="月次定例会" loading="lazy" />
           </div>
@@ -273,8 +274,8 @@ ogDescription: AIとビジネスを実践的に学ぶ、岡山発の学生団体
             <p class="ach-sub">月1回</p>
             <p class="ach-text">メンバー全員が集まり、活動の方向性や個々のプロジェクトを共有する場。</p>
           </div>
-        </article>
-        <article class="ach-card">
+        </a>
+        <a href="/activities/#planning" class="ach-card is-link">
           <div class="ach-img">
             <img src="/images/activities/event-planning.jpg" alt="企画イベントでの集合写真" loading="lazy" />
           </div>
@@ -284,42 +285,51 @@ ogDescription: AIとビジネスを実践的に学ぶ、岡山発の学生団体
             <p class="ach-sub">月1回</p>
             <p class="ach-text">「企画」役職のメンバーが毎月考える、仲を深めるための恒例イベント。</p>
           </div>
-        </article>
-        <article class="ach-card">
+        </a>
+        <a href="/activities/#hackathon" class="ach-card is-link">
           <div class="ach-img">
             <img src="/images/activities/event-collab.jpg" alt="岡大おいとまハッカソンの告知ビジュアル" loading="lazy" style="object-position:50% 0%" />
           </div>
           <div class="ach-body">
             <span class="ach-num">05</span>
-            <h3 class="ach-title">おいとまハッカソン</h3>
+            <h3 class="ach-title">岡大おいとまハッカソン</h3>
             <p class="ach-sub">年1回</p>
             <p class="ach-text">学内LLM「おいとま」を使い、大学生活の「もっとこうなったらいい」を約1週間で形にする実践型ハッカソン。</p>
           </div>
-        </article>
-        <article class="ach-card no-img">
+        </a>
+        <a href="/activities/#halloween" class="ach-card is-link">
+          <div class="ach-img">
+            <img src="/images/activities/halloween-party.jpg" alt="仮装した参加者と学長がそろった、学長と語るハロウィーンパーティーの集合写真" loading="lazy" />
+          </div>
           <div class="ach-body">
             <span class="ach-num">06</span>
-            <h3 class="ach-title">学長と語るハロウィーンイベント</h3>
+            <h3 class="ach-title">学長と語るハロウィーンパーティー</h3>
             <p class="ach-sub">年1回</p>
             <p class="ach-text">サークル・団体の代表が、日頃の悩みとその解決策を学長へ届けるハロウィーンパーティー。</p>
           </div>
-        </article>
-        <article class="ach-card no-img">
+        </a>
+        <a href="/activities/#ou-palette" class="ach-card is-link">
+          <div class="ach-img">
+            <img src="/images/activities/ou-palette.jpg" alt="OUパレットのロゴ（桃色のパレットと5色の絵の具）" loading="lazy" />
+          </div>
           <div class="ach-body">
             <span class="ach-num">07</span>
             <h3 class="ach-title">OUパレット</h3>
             <p class="ach-sub">通年</p>
-            <p class="ach-text">[要確認: OUパレットの活動内容（1〜2文）]</p>
+            <p class="ach-text">入学から卒業まで、岡大生の「あったらいいな」をひとつに集めた、学生による学生のためのアプリ。</p>
           </div>
-        </article>
-        <article class="ach-card no-img">
+        </a>
+        <a href="/activities/#presentation" class="ach-card is-link">
+          <div class="ach-img">
+            <img src="/images/activities/presentation.jpg" alt="スクリーンの前で、マイクを手に発表するメンバー" loading="lazy" />
+          </div>
           <div class="ach-body">
             <span class="ach-num">08</span>
             <h3 class="ach-title">プレゼン練習会</h3>
             <p class="ach-sub">不定期</p>
             <p class="ach-text">テーマに沿って一人ずつ発表し、質疑応答まで行う練習の場。</p>
           </div>
-        </article>
+        </a>
       </div>
     </div>
     <div class="more-link-wrap reveal">

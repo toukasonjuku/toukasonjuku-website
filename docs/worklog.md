@@ -2,6 +2,14 @@
 
 コミット（`c`/`cp`）のたびに、**このファイルの先頭**に新しいエントリを追記する。worklog追記とコミットは同じコミットに含めること（追記漏れのままpushしない）。
 
+### 2026-12-22 Activitiesの名称・写真を更新し、カードをリンクにする（関連タスク: 43dedf84-e39e-810f-ae0d-cea66790822a）
+- 内容: りんの指示で、「おいとまハッカソン」を「岡大おいとまハッカソン」、「学長と語るハロウィーンイベント」を「学長と語るハロウィーンパーティー」に改名。写真を追加: ハロウィーンは特設サイト（okayama-u-halloween.momoshita.jp）の集合写真 `report/group-photo.jpg` を `images/activities/halloween-party.jpg` に、OUパレットはりんから受け取ったロゴを4:3の台紙に収めて `ou-palette.jpg` に、プレゼン練習会はりんから受け取った写真を `presentation.jpg` に（いずれもメタデータを除去）。OUパレットの説明文はりんの案「岡大生の入学から卒業までずっと使える…学生による学生のためのアプリ」をもとに書いた。全項目に写真がそろったので、文字だけの行のCSS（`.activity-row.no-img`）は外した。トップのカード8枚を `<a class="ach-card is-link">` にし、`/activities/` の同じ項目（`#dojo-business` 等のid）へ移るようにした。カルーセルでは、中央以外のカードを押したときはリンク先へ移らずそのカードを中央へ寄せる（押し始めた時点の中央のカードで判定）。キーボードでカードに移ったときも中央へ寄せる。リンクのカードには `role="group"` を付けない。`/activities/` のハッカソンとハロウィーンには特設サイトへのリンクを付けた。`script.js` のキャッシュ用の日付を 20261222 に更新
+- コミット: 本コミット
+- 確認: `node --check src/script.js`・`node build.js`（11ページ）が成功。ヘッドレスChromiumでPC幅1440px・スマホ幅390pxを確認: トップのカード8枚がすべてリンク、中央以外のカードを押すとURLは変わらず中央に来る、中央のカードを押すと `/activities/#halloween` に移りその項目が画面内に表示される。`/activities/` の4項目を撮影して目視。読み込み失敗・コンソールエラー・横スクロールは0件
+- 次にやること: りんのレビュー。各活動に専用ページを作るかを決める
+
+---
+
 ### 2026-12-22 理念の変更を白紙に戻し、本番と同じ状態にする（関連タスク: 434edf84-e39e-81ce-b830-d2b7f32f9680）
 - 内容: りんの指示「Philosophyは今現在デプロイされているものに戻して。変更を白紙にする」を受け、このブランチの理念関係の変更（`d6e6e9e`〜`60cb1dd`。Codexの2コミットとその後の5コミット）をすべて取り消した。理念関係のファイルは `origin/main`（`ca22021`、本番）と同じ内容に戻した: `/philosophy/` の専用ページ、トップの `#about`、ナビのリンク（`/philosophy/`）、`sitemap.xml`、`build.js`（転送ページの仕組みと `philosophy.js` のコピーを外した）、`CLAUDE.md`・`README.md`・`docs/content-plan.md`・`docs/tasks.md` の理念に関する記述。理念のために足したファイル（`src/philosophy.js`、`images/philosophy/story/`、`images/philosophy/philosophy-story.webp`、`docs/storyboard/philosophy/`）は削除した。必要になれば `60cb1dd` 以前のコミットから取り出せる。Activitiesの変更（`3424659`）は残し、CSSのキャッシュ用の日付を 20261222c にした
 - コミット: 本コミット
