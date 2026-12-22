@@ -21,7 +21,7 @@
 | パス | 内容 |
 |---|---|
 | `/` | トップ |
-| `/philosophy` | 理念（2026-12-22に廃止し、トップの `#about` に集約。旧URLは `/#about` へ転送） |
+| `/philosophy` | 理念 |
 | `/origin` | 成り立ち（2026-09-30に `/philosophy` のセクションから独立ページへ変更） |
 | `/mvv` | MVV（Mission・Vision・5つのバリュー。2026-09-30に `/philosophy` のセクションから独立ページへ変更） |
 | `/activities` | 活動内容 |
@@ -33,7 +33,7 @@
 ## ページ別コンテンツ構成
 
 - **トップページ**: 手書き案（`HP構成案_手書き/トップページ案_v1.pdf`）に従う。詳細は下記「5. トップページ構成」
-- **理念**: 2026-12-22、専用ページをやめてトップの `#about` に集約した（りんの指示「Philosophyのみの専用ページは無駄なのでトップにまとめる」）。本文＋図1の見出しと本文（図1の3Dピラミッドは2026-12-22に白紙に戻した。図は未定）＋4場面の線画（図2）。図はスクロール量に連動させず、画面に入ったら一度だけ動く
+- **理念ページ**: 桃下村塾が育てたい人材像のみ（トップ `#about` の本文＋図解2枚）
 - **成り立ちページ**: 団体をつくった理由・松下村塾から取った名前の由来（トップ `#origin`）
 - **MVVページ**: Mission・Vision・5つのバリュー
   - 2026-09-30、りんの指示で「1ページには1つのテーマだけを書く」方針に変更。それまでは理念ページに成り立ち・MVVを統合する計画だった。ヘッダー・フッターのメニュー項目と詳細ページを1対1で対応させる
@@ -90,7 +90,7 @@
 
 - `shared/`: ロゴ類（`logo.png` `logo-icon.png` `logo-transparent.png`）と、2つ以上の詳細ページで使う写真（`ach-external.jpg`＝活動内容・実績の両方）
 - `top/`: トップだけで使う写真（`flyer.jpg`＝ヒーロー背景）
-- `philosophy/`: `horizon.jpg`（トップの理念の写真）、`story/scene-N.svg` `story/scene-N-line.svg`（図2の線画。`philosophy-story.webp` をベクター化したもの。2026-12-22）。`meeting.jpg` `phil-tree.png` `phil-jinzai.png` `philosophy-story.webp` は現在どのページからも使っていない
+- `philosophy/`: `meeting.jpg` `phil-tree.png` `phil-jinzai.png`
 - `activities/`: `activity-01〜03.jpg` `dojo-tech.jpg` `event-planning.jpg` `code.jpg`
 - `achievements/`: `ach-kyosei.jpg` `ach-tech.jpg` `ach-circle.jpg`
 - `origin/`: `members.jpg`（成り立ちページ末尾の集合写真。2026-10-05追加）
@@ -181,7 +181,7 @@ build.js                            ← content/news配下を読み、
 | No. | セクション（`id`） | 内容 | 現行からの変更 |
 |---|---|---|---|
 | — | Hero（`#top`） | 「簡単に、だけど本気で。AI時代を生き抜く力を。」 | なし |
-| 01 | Philosophy 桃下村塾の理念（`#about`） | 冒頭の一文＋本文2段落＋写真、図1「岡山から、社会を変革する人材を育てる。」の見出しと本文（図は未定。3Dピラミッド案は2026-12-22に白紙）、図2「自分で課題を見つけ、仲間と変化を起こす」（4場面の線画）と本文、「見学について聞く →」 | 2026-12-22、専用ページを廃止して全文をここに集約。見出しはリンクにせず「詳しく見る」も置かない。絵コンテは `docs/storyboard/philosophy/`（ピラミッドの部分は白紙に戻した案の記録） |
+| 01 | Philosophy 桃下村塾の理念（`#about`） | 冒頭の一文＋最初の段落＋ミーティング写真 | 2026-10-05、残りの本文と図解2枚は `/philosophy/` だけに置く形に変更 |
 | 02 | Origin 成り立ち（`#origin`） | 引用「社会で活躍するための力を…」＋名前の由来の段落 | 2026-10-05、残りの段落は `/origin/` だけに置く形に変更 |
 | 03 | MVV（`#mvv`） | Mission／Vision／Value の3カード横並び。Mission・Visionは見出し一文のみ、Valueは5つのバリュー名（01〜05）のみ。本文は `/mvv/` へ（2026-10-05、Mission・Visionに残っていた本文を削除して仕様どおりにした） | **現行の Mission/Vision セクションと 03 Values を統合**。日本語見出しは「桃下村塾が大切にすること」（2026-09-17確定）。背景は方眼背景に揃える |
 | 04 | Activities 活動内容（`#activities`） | `/activities/` と同じ8項目（ももした道場（ビジネス）／ももした道場（TEC）／定例会／企画イベント／おいとまハッカソン／学長と語るハロウィーンイベント／OUパレット／プレゼン練習会）を、Achievementsと同じカード形式で表示。本文は各項目の最初の一文（2026-10-05。2026-12-22に「イベント・コラボレーション」をやめて後ろの4項目を追加。写真のない項目は文字だけのカード） | 2026-09-17、スクロール量を減らすため、画像と文章を交互に並べる形式から実績と同じカード形式に変更。写真ギャラリー（`activity-03.jpg` / `code.jpg`）はトップから外し、活動内容ページで使う |
@@ -195,7 +195,7 @@ build.js                            ← content/news配下を読み、
 - 各セクションの見出しをリンクにし、セクション末尾に「詳しく見る →」を置く（カード単位のリンクは付けない）。押せることが分かるよう、見出しの右に丸い矢印ボタンを表示する（2026-09-17追加）
 - セクションの上下の余白は、元のサイトより詰めている（スクロール量を減らすため、2026-09-17）
 - スマホ（幅760px以下）では、MVV・Activities・Achievementsのカードを横スワイプで見る形にする（1枚は約85%幅、隣のカードを少し見せる。2026-09-17）
-- リンク先: Philosophy → `/#about`（2026-12-22、専用ページ廃止のため）、Origin → `/origin/`、MVV → `/mvv/`、Activities → `/activities/`、Achievements → `/achievements/`、Future → `/future/`、News → `/news/`（Contactはリンクなし）
+- リンク先: Philosophy → `/philosophy/`、Origin → `/origin/`、MVV → `/mvv/`、Activities → `/activities/`、Achievements → `/achievements/`、Future → `/future/`、News → `/news/`（Contactはリンクなし）
 - 詳細ページは未作成のため、当面リンク先は404になる。各ページ作成で順次解消する（本番反映は全ページ完成後）
 
 #### ヘッダー

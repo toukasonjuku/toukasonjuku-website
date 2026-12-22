@@ -2,6 +2,14 @@
 
 コミット（`c`/`cp`）のたびに、**このファイルの先頭**に新しいエントリを追記する。worklog追記とコミットは同じコミットに含めること（追記漏れのままpushしない）。
 
+### 2026-12-22 理念の変更を白紙に戻し、本番と同じ状態にする（関連タスク: 434edf84-e39e-81ce-b830-d2b7f32f9680）
+- 内容: りんの指示「Philosophyは今現在デプロイされているものに戻して。変更を白紙にする」を受け、このブランチの理念関係の変更（`d6e6e9e`〜`60cb1dd`。Codexの2コミットとその後の5コミット）をすべて取り消した。理念関係のファイルは `origin/main`（`ca22021`、本番）と同じ内容に戻した: `/philosophy/` の専用ページ、トップの `#about`、ナビのリンク（`/philosophy/`）、`sitemap.xml`、`build.js`（転送ページの仕組みと `philosophy.js` のコピーを外した）、`CLAUDE.md`・`README.md`・`docs/content-plan.md`・`docs/tasks.md` の理念に関する記述。理念のために足したファイル（`src/philosophy.js`、`images/philosophy/story/`、`images/philosophy/philosophy-story.webp`、`docs/storyboard/philosophy/`）は削除した。必要になれば `60cb1dd` 以前のコミットから取り出せる。Activitiesの変更（`3424659`）は残し、CSSのキャッシュ用の日付を 20261222c にした
+- コミット: 本コミット
+- 確認: `git diff origin/main` に残る差分が、Activities（トップ・`/activities/`・CSS・計画書・タスク一覧の該当行）と作業ログ、CSSのキャッシュ用の日付だけであることを確認。`node build.js`（11ページ）が成功
+- 次にやること: Activitiesの名称・写真・リンクの更新
+
+---
+
 ### 2026-12-22 Activitiesの活動項目を入れ替える（関連タスク: 43dedf84-e39e-810f-ae0d-cea66790822a）
 - 内容: りんの指示で、トップの「04 Activities」と `/activities/` の両方を更新。ももした道場（ビジネス）を「週1回・月曜日」、（TEC）を「週1回・水曜日」に。「イベント・コラボレーション」をやめ、おいとまハッカソン（年1回）・学長と語るハロウィーンイベント（年1回）・OUパレット（通年）・プレゼン練習会（不定期）を追加して8項目にした。説明文は、ハッカソンは既存のお知らせ記事、ハロウィーンはNotion「学長コラボ」、プレゼン練習会はNotion「プレゼン練習会」をもとに書いた。OUパレットは材料がないため `[要確認]`。写真のない3項目は、トップでは既存の no-img カード、`/activities/` では新しく足した文字だけの行（`.activity-row.no-img`）で表示。ハッカソンの写真は元の「イベント・コラボレーション」で使っていた告知ビジュアルを引き継いだ。`/activities/` の説明文（description・OGP）も更新
 - コミット: 本コミット

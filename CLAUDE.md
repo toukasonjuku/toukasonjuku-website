@@ -72,7 +72,7 @@ git push                 # push後、Renderが自動検知して1〜2分で本�
 
 `#top`（Hero）→ `#about`（01 Philosophy）→ `#origin`（02 Origin）→ `#mvv`（03 MVV）→ `#activities`（04）→ `#achievements`（05）→ `#future`（06）→ `#news`（07 お知らせ）→ `#contact`（08）
 
-仕様は `docs/content-plan.md`「5. トップページ構成」。ヘッダー/フッターのナビ（`src/partials/header.html` のPC・モバイル両方、`footer.html`）は各詳細ページ（`/origin/` `/mvv/` 等。理念だけは専用ページを廃止し、トップの `/#about`）へのリンクなので、セクションやページを追加・削除したら3箇所とも更新すること。
+仕様は `docs/content-plan.md`「5. トップページ構成」。ヘッダー/フッターのナビ（`src/partials/header.html` のPC・モバイル両方、`footer.html`）は各詳細ページ（`/philosophy/` `/origin/` `/mvv/` 等）へのリンクなので、セクションやページを追加・削除したら3箇所とも更新すること。
 
 ## 技術スタック・重要な注意
 
