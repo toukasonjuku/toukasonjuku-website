@@ -1026,7 +1026,7 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 .activity-row:hover .activity-img img{transform:scale(1.05)}
 /* トップのカードから /activities/#id で飛んできたとき、固定ヘッダーに隠れないようにする */
 .activity-row[id]{scroll-margin-top:110px}
-.activity-text .more-link-wrap{margin-top:24px}
+.ach-body .more-link-wrap{margin-top:auto;padding-top:22px}
 .activity-tag{
   display:inline-block;
   font-family:var(--f-en);
@@ -1076,8 +1076,8 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   grid-template-columns:repeat(6, 1fr);
   gap:22px;
 }
-.ach-card:nth-child(-n+3){grid-column:span 2}
-.ach-card:nth-child(n+4){grid-column:span 3}
+/* 実績は6件なので、3枚×2段にそろえる（4列のときは2枚×3段） */
+.ach-grid > .ach-card{grid-column:span 2}
 
 .ach-card{
   position:relative;
@@ -1165,19 +1165,14 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 
 @media (max-width:1080px){
   .ach-grid{grid-template-columns:repeat(4, 1fr)}
-  .ach-card:nth-child(-n+3){grid-column:span 2}
-  .ach-card:nth-child(4){grid-column:1 / 3}
-  .ach-card:nth-child(5){grid-column:3 / 5}
 }
 @media (max-width:760px){
   .ach-grid{grid-template-columns:repeat(2, 1fr)}
-  .ach-card:nth-child(-n+3),
-  .ach-card:nth-child(n+4){grid-column:span 1}
-  .ach-card:nth-child(5){grid-column:1 / -1;max-width:520px;justify-self:center;width:100%}
+  .ach-grid > .ach-card{grid-column:span 1}
 }
 @media (max-width:480px){
   .ach-grid{grid-template-columns:1fr}
-  .ach-card:nth-child(-n+5){grid-column:1;max-width:none;width:auto}
+  .ach-grid > .ach-card{grid-column:1;max-width:none;width:auto}
 }
 
 /* =========================================================
