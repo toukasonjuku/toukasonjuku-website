@@ -1670,6 +1670,9 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-ink);
 }
 .article-info + p{margin-top:1.4em}
+/* 記事の型で、まだ書いていない箇所の [要確認] メモ。本文の流れの中では余白を詰める */
+.article-body .page-note{margin-top:1em}
+.article-info .page-note{display:block;margin-top:6px}
 /* 番号付きの手順（01〜） */
 .article-steps{
   list-style:none;
