@@ -53,7 +53,7 @@
 | MVVページ(/mvv)作成 | 完了 | `src/pages/mvv/index.html`。2026-10-05完了 |
 | 活動内容ページ(/activities)作成 | 完了 | `src/pages/activities/index.html`。2026-10-05完了。写真の重複（activity-01が2回）は差し替え写真待ち |
 | 実績ページ(/achievements)作成 | 完了 | `src/pages/achievements/index.html`。2026-10-05完了 |
-| 展望ページ(/future)作成 | 進行中 | 2026-09-17、URLを`/vision`から`/future`へ改名。実装プロンプト`docs/prompts/detail-page-6-future.md`。2026-09-30実装・りんのレビュー待ち。`[要確認]`: OCS・高校出張・スポンサー募集の内容。2026-10-05、りんの指示で内容をOCS（OKAYAMA CHALLENGERS SUMMIT 2026、企画書v7.0準拠）に全面書き換え・特設サイト（ https://ocs2026.momoshita.jp/ ）への導線を3か所に設置。りんのレビュー待ち |
+| 展望ページ(/future)作成 | 進行中 | 2026-09-17、URLを`/vision`から`/future`へ改名。実装プロンプト`docs/prompts/detail-page-6-future.md`。2026-09-30実装・りんのレビュー待ち。`[要確認]`: OCS・高校出張・スポンサー募集の内容。2026-10-05、りんの指示で内容をOCS（OKAYAMA CHALLENGERS SUMMIT 2026、企画書v7.0準拠）に全面書き換え・特設サイト（ https://ocs2026.momoshita.jp/ ）への導線を3か所に設置。2026-12-26、開催日が2027年3月29日（月）に決定・来場目標500名。内容がガラッと変わるため、事前ビジコン・チームの記載を消し、トップの Future と `/future/` を「Coming Soon・続報を待て」の告知にした。りんのレビュー待ち |
 | Contactセクション(共通フッター)実装 | 未着手 | `footer.html`切り出し済み、内容は現行のまま |
 | お知らせページ新設 | 完了 | 2026-10-05、一覧ページ（`src/pages/news/index.html`、記事0件の状態）まで完了。個別記事＋build.jsによる一覧自動生成は、実際の記事が出てから別タスクで着手（設計は`content-plan.md`「4.」） |
 | お知らせ記事の掲載（第1弾3本） | 進行中 | 2026-10-05着手。りんから3本の掲載依頼。(1) おいとまハッカソン → 2026-10-05、公式LP（ https://oitoma-hackathon.momoshita.jp/ ）をもとに開催告知として `/news/oitoma-hackathon-2026/` 実装済み・りんのレビュー待ち（写真なし。開催後に結果報告へ更新するかは要相談） (2) 夏合宿 → `/news/summer-camp-2026/` 実装済み・りんのレビュー待ち (3) 10/6開催 10月定例会 → 詳細と写真は10/6にりんが提供予定・未着手。個別記事のURLは `/news/<英語slug>/` に決定。一覧は当面手書き（自動生成は記事が増えてから） |

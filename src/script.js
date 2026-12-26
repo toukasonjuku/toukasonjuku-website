@@ -121,6 +121,21 @@
     });
   });
 
+  // ---- OCS開催までの日数（data-countdown="YYYY-MM-DD"）。開催日は「本日開催」、過ぎたら出さない ----
+  document.querySelectorAll('[data-countdown]').forEach(el => {
+    const [y, m, d] = el.dataset.countdown.split('-').map(Number);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((new Date(y, m - 1, d) - today) / 86400000);
+    if (days > 0) {
+      el.querySelector('[data-countdown-num]').textContent = days;
+      el.hidden = false;
+    } else if (days === 0) {
+      el.textContent = '本日開催';
+      el.hidden = false;
+    }
+  });
+
   // ---- 横に流れるカード（JAF Mate型カルーセル） ----
   // 中央に1枚を大きく、左右に前後のカードを少し見せる。一定間隔で自動的に次へ進む。
   // マウスを乗せている間・キーボード操作中・画面外にあるとき・タブが裏にあるときは止まる。
