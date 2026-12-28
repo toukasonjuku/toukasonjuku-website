@@ -1176,6 +1176,226 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 }
 
 /* =========================================================
+   CASE（実績ページの事例・試作 2026-12-29）
+   1件の実績を「課題 → やったこと → 結果 → その後」の順に、数字と写真で見せる
+   ========================================================= */
+.case{margin-bottom:clamp(88px, 11vw, 150px)}
+.case-head{
+  max-width:52em;
+  padding-left:clamp(18px, 2.4vw, 32px);
+  border-left:3px solid var(--c-peach);
+}
+.case-meta{
+  display:flex;align-items:baseline;gap:16px;
+  font-family:var(--f-en);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.3em;
+  color:var(--c-tech-mid);
+}
+.case-label{color:var(--c-peach-dk)}
+.case-name{
+  margin-top:18px;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--c-peach-dk);
+}
+.case-title{
+  margin-top:10px;
+  font-family:var(--f-jp);
+  font-weight:700;
+  font-size:clamp(28px, 3.5vw, 46px);
+  line-height:1.5;
+  letter-spacing:.06em;
+  color:var(--c-deep);
+}
+/* 見出しは、意味の切れ目（.ib）以外では折り返さない */
+.case-title .ib,
+.case-stat-label .ib{display:inline-block}
+.case-lead{
+  margin-top:clamp(18px, 2.2vw, 26px);
+  font-size:17px;
+  line-height:2;
+  letter-spacing:.05em;
+  color:var(--c-ink-soft);
+}
+.case-hero{margin-top:clamp(36px, 4.6vw, 60px)}
+.case-hero img{
+  width:100%;
+  aspect-ratio:21/9;
+  object-fit:cover;
+  object-position:50% 45%;
+  display:block;
+  filter:saturate(.96);
+}
+/* 数字の帯 */
+.case-stats{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid var(--c-deep);
+  border-bottom:1px solid var(--c-line);
+}
+.case-stats li{
+  display:flex;flex-direction:column;gap:12px;
+  padding:clamp(22px, 2.8vw, 34px) clamp(12px, 1.6vw, 24px);
+}
+.case-stats li + li{border-left:1px solid var(--c-line)}
+.case-stat-num{
+  font-family:var(--f-en);
+  font-weight:500;
+  font-size:clamp(46px, 5.4vw, 74px);
+  line-height:1;
+  letter-spacing:.01em;
+  color:var(--c-deep);
+}
+.case-stat-unit{
+  margin-left:6px;
+  font-family:var(--f-jp);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.1em;
+  color:var(--c-peach-dk);
+}
+.case-stat-label{
+  font-size:13.5px;
+  line-height:1.7;
+  letter-spacing:.08em;
+  color:var(--c-ink-soft);
+}
+.case-note{
+  margin-top:12px;
+  font-size:12.5px;
+  line-height:1.8;
+  letter-spacing:.04em;
+  color:var(--c-mute);
+}
+/* 課題 → やったこと → 結果 → その後 */
+.case-flow{
+  list-style:none;
+  margin-top:clamp(56px, 7vw, 92px);
+  border-top:1px solid var(--c-line);
+}
+.case-step{
+  display:grid;
+  grid-template-columns:minmax(10em, 15em) 1fr;
+  gap:clamp(20px, 4vw, 64px);
+  padding:clamp(32px, 4.2vw, 56px) 0;
+  border-bottom:1px solid var(--c-line);
+}
+.case-step-label{
+  display:flex;align-items:baseline;gap:14px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--c-deep);
+}
+.case-step-no{
+  font-family:var(--f-en);
+  font-size:30px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--c-peach-dk);
+}
+.case-step-body{max-width:44em}
+.case-step-body h3{
+  font-family:var(--f-jp);
+  font-weight:700;
+  font-size:clamp(21px, 2.2vw, 27px);
+  line-height:1.6;
+  letter-spacing:.06em;
+  color:var(--c-deep);
+  margin-bottom:16px;
+}
+.case-step-body p{
+  font-size:16px;
+  line-height:2.05;
+  letter-spacing:.04em;
+  color:var(--c-ink-soft);
+}
+.case-step-body p + p{margin-top:1em}
+.case-photo{margin-top:clamp(24px, 3vw, 34px)}
+.case-photo img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.95);
+}
+/* その後の流れ（日付つき） */
+.case-timeline{
+  list-style:none;
+  position:relative;
+  margin-top:6px;
+}
+.case-timeline::before{
+  content:"";
+  position:absolute;left:5px;top:10px;bottom:10px;
+  width:1px;
+  background:var(--c-peach);
+}
+.case-timeline li{
+  position:relative;
+  display:grid;
+  grid-template-columns:5em 1fr;
+  gap:12px;
+  padding:10px 0 10px 28px;
+}
+.case-timeline li::before{
+  content:"";
+  position:absolute;left:0;top:19px;
+  width:11px;height:11px;
+  border-radius:50%;
+  background:var(--c-bg);
+  border:2px solid var(--c-peach-dk);
+}
+.case-timeline li:last-child::before{background:var(--c-peach-dk)}
+.case-timeline time{
+  font-family:var(--f-en);
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:.06em;
+  line-height:1.6;
+  color:var(--c-peach-dk);
+}
+.case-timeline p{font-size:15.5px;line-height:1.95}
+.case-foot{
+  margin-top:clamp(40px, 5vw, 64px);
+  display:grid;
+  grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr);
+  gap:clamp(28px, 4vw, 64px);
+  align-items:start;
+}
+.case-foot .page-links{margin-top:0;flex-direction:column;align-items:flex-start}
+/* 事例の下に続くカード一覧の見出し */
+.ach-group-title{
+  margin-bottom:clamp(24px, 3vw, 36px);
+  font-family:var(--f-jp);
+  font-weight:700;
+  font-size:clamp(19px, 2vw, 23px);
+  letter-spacing:.16em;
+  color:var(--c-deep);
+}
+@media (max-width:960px){
+  .case-stats{grid-template-columns:repeat(2, 1fr)}
+  .case-stats li:nth-child(3){border-left:0}
+  .case-stats li:nth-child(n+3){border-top:1px solid var(--c-line)}
+  .case-step{grid-template-columns:1fr;gap:18px}
+  .case-foot{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .case-hero img{aspect-ratio:4/3}
+  .case-lead{font-size:16px}
+  .case-step-body p{font-size:15.5px}
+  .case-timeline li{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:360px){
+  .case-stats li{padding-left:8px;padding-right:8px}
+  .case-stat-label{font-size:12px;letter-spacing:.02em}
+}
+
+/* =========================================================
    FUTURE
    ========================================================= */
 .future{
