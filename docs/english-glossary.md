@@ -47,7 +47,7 @@
 | 日本語 | 英語 | 根拠 |
 |---|---|---|
 | 岡山大学 スタートアップ・ベンチャー創出本部 | Startup and Venture Creation Headquarters | **未確認**。2026-12-28、本部のサイト（venture.okayama-u.ac.jp）が開けず、公式の英語名を見つけられなかった |
-| DS部 | DS Club | **未確認** |
+| DS部 | DataScience Club | 確認済み（りんの指定、2026-12-28） |
 | 金光ホール | Okayama University 50th Anniversary Hall | 確認済み。TEDxOkayamaU の英語ページが "Venue: Okayama University 50th Anniversary Hall"、岡山大学の英語ニュースが "50th Anniversary Hall" と書いている（2026-12-28確認）。"Kanemitsu Hall" という表記は見つからなかった |
 | 五十周年記念館 | 50th Anniversary Hall | 同上 |
 | 自然科学総合研究棟 | Natural Science Research Building | 決めた |
@@ -71,7 +71,7 @@
 
 ## 人の名前
 
-- 学生の名前（森岡凛さん・石川美良さん・森純名さん）は、ローマ字の書き方がわからないので、英語版でも**漢字のまま** `<span lang="ja">` で書いている（HTMLに `要確認: 人名のローマ字表記` のコメントあり）。わかったら英語の表記に直す
+- 学生の名前は、りんの指定（2026-12-28）どおり **姓 → 名** の順で書く: 森岡凛 → Morioka Rin、石川美良 → Ishikawa Mira、森純名 → Mori Sumina。新しく人の名前を書くときは、ローマ字と順番を本人・りんに確かめる
 - あだ名（タフィー → Taffy、ジェリー → Jerry、レッド → Red）はカタカナを英語に戻した。**要確認**
 - 実在の人を指すときに he / she を使わない（性別がわからないため）。名前や「the president」で言い換える
 
