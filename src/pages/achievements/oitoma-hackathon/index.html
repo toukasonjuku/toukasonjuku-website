@@ -11,7 +11,8 @@ ogDescription: 学内LLM「おいとま」で、岡山大学の課題を形に�
      このページは特設サイトのプレビューで、公式の https://oitoma-hackathon.momoshita.jp/editions/2026/ には、まだ出ていない（2026-12-29時点）。
      公式に出たら、下の「特設サイト」のリンクを開催記録のページに変えてもよい。
      「プログラミング初心者や、一人での参加も歓迎」と5つの流れは、開催告知の記事（/news/oitoma-hackathon-2026/）から。
-     りんの指示で、メンバー（運営スタッフ・チームのメンバー）の名前は載せない。チーム名と作品名は載せている -->
+     りんの指示で、メンバー（運営スタッフ・チームのメンバー）の名前は載せない。チーム名と作品名は載せている。
+     写真（集合写真・表彰の4枚）は、りんの指示で特設サイトの assets/photos/ から使った（group.jpg・IMG_4105/4106/4108/4109.jpg。撮影情報は消して保存） -->
 <!-- ===== PAGE HERO ===== -->
 <section class="page-hero has-grid">
   <div class="deco deco-graph" aria-hidden="true"></div>
@@ -38,10 +39,13 @@ ogDescription: 学内LLM「おいとま」で、岡山大学の課題を形に�
   <div class="deco deco-graph" aria-hidden="true"></div>
   <div class="container">
     <article class="case">
-      <!-- 告知ビジュアル（4:3）は文字が入った絵なので、21:9 に切り出さず、もとの比率のまま中央に置く（.is-poster）。
-           横長の絵（21:9）が用意できたら、.is-poster を外してふつうの写真と同じ形に戻せる -->
-      <figure class="case-hero is-poster reveal">
-        <img src="/images/achievements/oitoma-hackathon.jpg" alt="「岡大おいとまハッカソン　アイデアを、カタチにする数日間。」と書かれた告知ビジュアル" />
+      <!-- 一番上の画像は、りんが用意した横長（21:9）の告知ビジュアル（2026-12-29）。
+           スマホ（560px以下）では画像の枠が4:3になるので、もとの4:3の告知ビジュアルに切り替える -->
+      <figure class="case-hero reveal">
+        <picture>
+          <source media="(max-width: 560px)" srcset="/images/achievements/oitoma-hackathon.jpg" />
+          <img src="/images/achievements/oitoma-hackathon-wide.jpg" alt="「岡大おいとまハッカソン　アイデアを、カタチにする数日間。」と書かれた告知ビジュアル。学生4人がノートパソコンを囲んで話し合っている" style="object-position:50% 50%" />
+        </picture>
       </figure>
 
       <div class="case-about reveal">
@@ -86,7 +90,6 @@ ogDescription: 学内LLM「おいとま」で、岡山大学の課題を形に�
               <li><time datetime="2026-10-16">10.16</time><p>最終発表・閉会式。成果物の発表、審査員との質疑・フィードバック、表彰（KIBINOVE 1階 レセプションエリア）</p></li>
             </ol>
             <p class="page-note">[要確認: 桃下村塾が担ったこと（企画・当日の運営・表彰など）]</p>
-            <div class="case-photo-empty" role="img" aria-label="写真が入る場所">写真が入る場所<br />[要確認: 特設サイトの集合写真や表彰の写真を使うか]</div>
           </div>
         </li>
 
@@ -95,23 +98,30 @@ ogDescription: 学内LLM「おいとま」で、岡山大学の課題を形に�
           <div class="case-step-body">
             <h2><span class="ib">16のチームが、</span><span class="ib">それぞれの課題を</span><span class="ib">形にした</span></h2>
             <p>最終発表では、16チームが作品を発表した。研究室の物品管理、学内の地図、研究室選び、インターン探しなど、大学生活のさまざまな場面を扱った作品が並んだ。審査員との質疑・フィードバックを経て、4つの賞を表彰した。</p>
+            <figure class="case-photo">
+              <img src="/images/achievements/oitoma-hackathon-group.jpg" alt="最終発表・閉会式での集合写真。前列で、受賞した4チームが賞のボードを掲げている" loading="lazy" style="object-position:50% 78%" />
+            </figure>
             <div class="case-awards">
               <section class="case-award">
+                <img class="case-award-img" src="/images/achievements/oitoma-award-grand.jpg" alt="最優秀賞を受賞した甘党の表彰の様子" loading="lazy" />
                 <h3 class="case-award-name">最優秀賞</h3>
                 <p class="case-award-who">甘党<span>授業情報ダッシュボード</span></p>
                 <p>時間割やMoodleの課題・アナウンスメントを、一つの画面にまとめるダッシュボード。おいとまが情報を要約し、課題として登録されていない行動もタスクとして表示する。2人チームで、実際の開発は約5日間。</p>
               </section>
               <section class="case-award">
+                <img class="case-award-img" src="/images/achievements/oitoma-award-systems-nakashima.jpg" alt="株式会社システムズナカシマ賞を受賞したメイヤーの表彰の様子" loading="lazy" />
                 <h3 class="case-award-name">株式会社システムズナカシマ賞</h3>
                 <p class="case-award-who">メイヤー<span>岡山大学の地図アプリ</span></p>
                 <p>通常の地図に建物内部の地図を組み合わせた、岡山大学の地図アプリ。おいとまによる検索やフィードバックの機能を入れ、学内の移動や場所探しを支える。1人チームで、約1週間。</p>
               </section>
               <section class="case-award">
+                <img class="case-award-img" src="/images/achievements/oitoma-award-tosco.jpg" alt="株式会社トスコ賞を受賞したチームRの表彰の様子" loading="lazy" />
                 <h3 class="case-award-name">株式会社トスコ賞</h3>
                 <p class="case-award-who">チームR<span>ミチル｜研究室選びAI</span></p>
                 <p>薬学部生の研究室選びを支援するAIサービス。研究内容や論文のわかりやすい解説、研究室の比較、質問への回答を通じて、納得できる研究室選びを目指す。1人チームで、約1週間。</p>
               </section>
               <section class="case-award">
+                <img class="case-award-img" src="/images/achievements/oitoma-award-audience.jpg" alt="オーディエンス賞を受賞したももっちゅりんの表彰の様子" loading="lazy" />
                 <h3 class="case-award-name">オーディエンス賞</h3>
                 <p class="case-award-who">ももっちゅりん<span>岡大生と岡山の企業をつなぐインターンサイト</span></p>
                 <p>岡大生が岡山の企業と出会い、インターンに参加できるマッチングサイト。求人アプリのような親しみやすい画面と、おいとまによる提案で、1・2年生にも踏み出しやすい体験を目指した。3人チームで、約1週間。</p>

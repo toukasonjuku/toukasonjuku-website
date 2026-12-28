@@ -1283,15 +1283,6 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   display:block;
   filter:saturate(.96);
 }
-/* 文字が入った絵（告知ビジュアル等）は切り出さず、もとの比率のまま中央に置く（ポスターを貼ったように見せる） */
-.case-hero.is-poster img{
-  width:min(100%, 760px);
-  height:auto;
-  aspect-ratio:auto;
-  margin:0 auto;
-  filter:none;
-  box-shadow:0 18px 40px -26px rgba(58,74,110,.45);
-}
 /* 数字の帯 */
 .case-stats{
   list-style:none;
@@ -1431,6 +1422,15 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   background:var(--c-bg);
   border:1px solid var(--c-line);
   border-top:3px solid var(--c-peach);
+}
+/* 賞のカードの写真（カードの縁いっぱいに広げる） */
+.case-award-img{
+  width:calc(100% + 48px);
+  max-width:none;
+  margin:-24px -24px 20px;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  filter:saturate(.95);
 }
 .case-step-body .case-award-name{
   margin:0 0 12px;
