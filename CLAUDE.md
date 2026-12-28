@@ -55,13 +55,16 @@ git push                 # push後、Renderが自動検知して1〜2分で本�
 ├── build.js             ← ビルドスクリプト（npm依存ゼロ・src/partials+src/pagesをdist/へ結合）
 ├── package.json         ← "scripts.build" のみ
 ├── src/
-│   ├── partials/         ← head.html / header.html / footer.html（全ページ共通）
+│   ├── partials/         ← head.html（両言語で共通）/ header.html / footer.html / seo.html（日本語）
+│   │   └── en/           ← header.html / footer.html / seo.html（英語）
 │   ├── pages/            ← ページごとの本文（先頭に<!--meta-->ブロック）
+│   │   └── en/           ← 英語版のページ（日本語版と同じ道。/en/ 以下で公開。2026-12-28〜）
 │   ├── style.css / script.js
 └── docs/                ← 開発ドキュメント一式（詳細は下記）
     ├── tasks.md          ← タスク管理（Notionのミラー・タスクの正はNotion）
     ├── content-plan.md   ← マルチページ化の計画書（URL構成・ページ別コンテンツ・スケジュール等）
-    ├── content-authoring.md ← ページ執筆のルール・チェックリスト
+    ├── content-authoring.md ← ページ執筆のルール・チェックリスト（英語版の足し方も）
+    ├── english-glossary.md ← 英語版の用語集（訳語と、その根拠・確認状況）
     ├── worklog.md        ← 作業ログ（コミットごとに先頭へ追記・運用必須）
     └── prompts/          ← 実装着手用プロンプト（例: top-page-implementation.md）
 ```
@@ -72,7 +75,7 @@ git push                 # push後、Renderが自動検知して1〜2分で本�
 
 `#top`（Hero）→ `#about`（01 Philosophy）→ `#origin`（02 Origin）→ `#mvv`（03 MVV）→ `#activities`（04）→ `#achievements`（05）→ `#future`（06）→ `#news`（07 お知らせ）→ `#contact`（08）
 
-仕様は `docs/content-plan.md`「5. トップページ構成」。ヘッダー/フッターのナビ（`src/partials/header.html` のPC・モバイル両方、`footer.html`）は各詳細ページ（`/philosophy/` `/origin/` `/mvv/` 等）へのリンクなので、セクションやページを追加・削除したら3箇所とも更新すること。
+仕様は `docs/content-plan.md`「5. トップページ構成」。ヘッダー/フッターのナビ（`src/partials/header.html` のPC・モバイル両方、`footer.html`）は各詳細ページ（`/philosophy/` `/origin/` `/mvv/` 等）へのリンクなので、セクションやページを追加・削除したら3箇所とも更新すること。英語版（`src/partials/en/` の同名ファイル、`src/pages/en/index.html`）も同じように直す。
 
 ## 技術スタック・重要な注意
 

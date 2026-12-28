@@ -2197,3 +2197,110 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   .value-card:nth-child(5){grid-column:1;max-width:none;width:auto}
   .value-card{padding:36px 24px 32px}
 }
+
+/* =========================================================
+   LANGUAGE（日本語・英語の切り替え、英語ページの文字組み）2026-12-28
+   英語ページは /en/ 以下。<html lang="en"> になるので、html[lang="en"] で英語向けに直す
+   ========================================================= */
+/* 画面には出さず、読み上げにだけ伝える文字 */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ---- ヘッダーの言語切り替え（JP / EN）。PCはメニューの右、スマホはハンバーガーの左 ---- */
+.nav-desktop{margin-left:auto}
+.lang-switch{
+  display:flex;align-items:center;gap:.35em;
+  margin-left:clamp(18px, 2vw, 32px);
+  padding-left:clamp(16px, 1.8vw, 28px);
+  border-left:1px solid rgba(255,255,255,.4);
+  font-family:var(--f-en);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.12em;
+  line-height:1;
+  color:#fff;
+  /* スマホのメニューを開いたときも、メニューの上に出す */
+  position:relative;z-index:110;
+  transition:color .4s var(--ease), border-color .4s var(--ease);
+}
+.lang-switch a,
+.lang-switch .lang-current{position:relative;padding:8px 3px}
+.lang-switch a{opacity:.7;transition:opacity .3s var(--ease)}
+.lang-switch a:hover{opacity:1}
+.lang-switch .lang-current::after,
+.lang-switch a::after{
+  content:"";position:absolute;left:3px;right:3px;bottom:3px;
+  height:1px;background:var(--c-peach-dk);
+}
+.lang-switch a::after{transform:scaleX(0);transition:transform .35s var(--ease)}
+.lang-switch a:hover::after{transform:scaleX(1)}
+.lang-switch .lang-sep{opacity:.5;font-weight:400}
+.site-header.scrolled .lang-switch,
+body:has(.page-hero) .lang-switch{color:var(--c-ink);border-left-color:var(--c-line)}
+.site-header:has(.nav-mobile.open) .lang-switch{color:#fff;border-left-color:transparent}
+@media (min-width: 1440px){
+  .lang-switch{font-size:16px}
+}
+@media (max-width: 960px){
+  .lang-switch{font-size:14px;letter-spacing:.06em}
+}
+@media (max-width: 760px){
+  .lang-switch{
+    margin-left:auto;margin-right:16px;padding-left:0;border-left:0;
+    font-size:15px;
+  }
+}
+
+/* ---- フッターの言語切り替え ---- */
+.footer-meta .footer-lang{margin-top:14px;display:flex;align-items:center;gap:.6em}
+.footer-lang .lang-sep{color:rgba(255,255,255,.3)}
+.footer-lang [aria-current]{color:#fff}
+
+/* ---- 英語ページの文字組み ----
+   日本語向けに広げている字間を、英文では詰める（英字の大文字ラベル＝番号・MISSION 等はそのまま） */
+html[lang="en"] body{line-height:1.75;font-feature-settings:normal;line-break:auto}
+html[lang="en"] .hero-sub{letter-spacing:.26em}
+/* 英語の大見出しは、見出し（Philosophy 等）と同じ Cormorant Garamond にし、1行に収まる大きさにする */
+html[lang="en"] .hero-title{
+  font-family:var(--f-en);font-weight:600;
+  font-size:clamp(38px, 5.4vw, 78px);line-height:1.12;letter-spacing:.005em;
+}
+html[lang="en"] .hero-title .line + .line{margin-top:.12em}
+@media (max-width: 560px){
+  html[lang="en"] .hero-title{font-size:clamp(30px, 9.2vw, 40px);line-height:1.14}
+}
+html[lang="en"] .section-title .jp,
+html[lang="en"] .page-title .jp,
+html[lang="en"] .future-title .jp{letter-spacing:.06em}
+html[lang="en"] .more-link{letter-spacing:.06em}
+html[lang="en"] .breadcrumb{letter-spacing:.04em}
+html[lang="en"] .image-caption{letter-spacing:.14em}
+html[lang="en"] .nav-mobile .nm-jp{letter-spacing:.06em;font-size:13.5px}
+html[lang="en"] .activity-tag{letter-spacing:.2em}
+/* 英語は数字と単位のあいだに本物の空白を入れている（読み上げで「91days」とつながらないように）ので、余白は空白にまかせる */
+html[lang="en"] .stat-unit{letter-spacing:.04em;margin-left:0}
+html[lang="en"] .stat-label{letter-spacing:.06em}
+html[lang="en"] .ocs-when-tag{letter-spacing:.16em}
+html[lang="en"] .ocs-countdown{letter-spacing:.1em}
+html[lang="en"] .ocs-catch{letter-spacing:.03em}
+html[lang="en"] .ocs-soon-wait{letter-spacing:.1em}
+html[lang="en"] .ocs-program-note,
+html[lang="en"] .ocs-outline dt,
+html[lang="en"] .article-info dt{letter-spacing:.04em}
+html[lang="en"] .footer-tagline{letter-spacing:.03em}
+html[lang="en"] :is(
+  .about-text .lead, .about-text p, .phil-text p, .phil-text h3, .origin-text p, .lead-quote,
+  .mv-headline, .mv-block p, .mvv-headline, .mvv-values li, .value-card h4, .value-card p, .value-sub,
+  .activity-text h3, .activity-text p, .ach-title, .ach-text,
+  .future-lead, .future-text, .ocs-title, .ocs-support-title, .ocs-soon-lead, .ocs-part h3,
+  .page-lead, .article-title, .article-body h2, .article-body p, .article-body li, .article-info dd,
+  .article-steps li span, .news-title, .contact-lead
+){letter-spacing:.005em}
+/* 英語ページの中の日本語（ロゴの「桃下村塾」、実績カードの日本語名など）は日本語の字間のまま */
+html[lang="en"] [lang="ja"]{line-break:strict}
+/* MVVカードの見出しは英文だと長くなるので、少し小さく・行間を詰める */
+html[lang="en"] .mvv-headline{font-size:clamp(20px, 1.75vw, 27px);line-height:1.5}
+/* 英語ページの実績カードは、小見出しに日本語名を出す。英字用の広い字間（.25em）だと間延びするので詰め、和文の書体にする */
+html[lang="en"] .ach-sub[lang="ja"]{font-family:var(--f-jp);letter-spacing:.08em}

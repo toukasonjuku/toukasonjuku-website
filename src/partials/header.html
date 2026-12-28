@@ -8,7 +8,7 @@
         <span class="brand-en">TOUKA&nbsp;SONJUKU</span>
       </span>
     </a>
-    <nav class="nav-desktop">
+    <nav class="nav-desktop" aria-label="メイン">
       <ul>
         <li><a href="/philosophy/">Philosophy</a></li>
         <li><a href="/origin/">Origin</a></li>
@@ -20,11 +20,17 @@
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
+    <!-- 言語切り替え。行き先（{{URL_EN}}）は build.js が、いま見ているページの英語版のURLを入れる -->
+    <nav class="lang-switch" aria-label="言語 / Language">
+      <span class="lang-current" aria-current="true">JP<span class="sr-only">（日本語）</span></span>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a href="{{URL_EN}}" hreflang="en" lang="en">EN<span class="sr-only"> (English)</span></a>
+    </nav>
     <button class="hamburger" id="hamburger" aria-label="メニュー">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav class="nav-mobile" id="navMobile">
+  <nav class="nav-mobile" id="navMobile" aria-label="メニュー">
     <div class="nav-mobile-deco" aria-hidden="true"></div>
     <span class="nav-mobile-peach" aria-hidden="true">桃</span>
     <div class="nav-mobile-inner">

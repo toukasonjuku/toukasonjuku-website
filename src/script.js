@@ -3,6 +3,24 @@
    ========================================================= */
 
 (() => {
+  // ---- 画面に出す言葉（日本語・英語）。ページの <html lang> で切り替える ----
+  const T = {
+    ja: {
+      today: '本日開催',
+      prev: '前のカード', next: '次のカード',
+      pause: '自動切り替えを停止', play: '自動切り替えを再生',
+      dot: (n) => `${n}枚目を表示`,
+      dayUnit: () => '日',
+    },
+    en: {
+      today: 'Happening today',
+      prev: 'Previous card', next: 'Next card',
+      pause: 'Pause auto-advance', play: 'Play auto-advance',
+      dot: (n) => `Show card ${n}`,
+      dayUnit: (n) => (n === 1 ? 'day' : 'days'),
+    },
+  }[document.documentElement.lang === 'en' ? 'en' : 'ja'];
+
   // ---- Header scroll state ----
   // 最上部付近では常に表示、下スクロールで隠し、上スクロールで再表示する
   const header = document.getElementById('siteHeader');
@@ -39,7 +57,8 @@
   const here = location.pathname.replace(/index\.html$/, '');
   document.querySelectorAll('.nav-desktop a').forEach(a => {
     const url = new URL(a.href, location.href);
-    if (!url.hash && url.pathname === here && here !== '/') {
+    // 各言語のトップ（/ と /en/）はメニューの項目にないので除く
+    if (!url.hash && url.pathname === here && !/^\/(en\/)?$/.test(here)) {
       a.classList.add('is-current');
       a.setAttribute('aria-current', 'page');
     }
@@ -122,6 +141,7 @@
   });
 
   // ---- OCS開催までの日数（data-countdown="YYYY-MM-DD"）。開催日は「本日開催」、過ぎたら出さない ----
+  // 英語ページは単位（day / days）を data-countdown-unit に入れる
   document.querySelectorAll('[data-countdown]').forEach(el => {
     const [y, m, d] = el.dataset.countdown.split('-').map(Number);
     const now = new Date();
@@ -129,9 +149,11 @@
     const days = Math.round((new Date(y, m - 1, d) - today) / 86400000);
     if (days > 0) {
       el.querySelector('[data-countdown-num]').textContent = days;
+      const unit = el.querySelector('[data-countdown-unit]');
+      if (unit) unit.textContent = T.dayUnit(days);
       el.hidden = false;
     } else if (days === 0) {
-      el.textContent = '本日開催';
+      el.textContent = T.today;
       el.hidden = false;
     }
   });
@@ -162,17 +184,17 @@
     const ui = document.createElement('div');
     ui.className = 'carousel-ui';
     ui.innerHTML = `
-      <button type="button" class="carousel-btn carousel-prev" aria-label="前のカード">&larr;</button>
+      <button type="button" class="carousel-btn carousel-prev" aria-label="${T.prev}">&larr;</button>
       <div class="carousel-dots"></div>
-      <button type="button" class="carousel-btn carousel-toggle" aria-label="自動切り替えを停止"><span class="carousel-toggle-icon" aria-hidden="true"></span></button>
-      <button type="button" class="carousel-btn carousel-next" aria-label="次のカード">&rarr;</button>`;
+      <button type="button" class="carousel-btn carousel-toggle" aria-label="${T.pause}"><span class="carousel-toggle-icon" aria-hidden="true"></span></button>
+      <button type="button" class="carousel-btn carousel-next" aria-label="${T.next}">&rarr;</button>`;
     root.appendChild(ui);
     const dotsWrap = ui.querySelector('.carousel-dots');
     const dots = slides.map((_, i) => {
       const d = document.createElement('button');
       d.type = 'button';
       d.className = 'carousel-dot';
-      d.setAttribute('aria-label', `${i + 1}枚目を表示`);
+      d.setAttribute('aria-label', T.dot(i + 1));
       d.addEventListener('click', () => { goTo(i); restart(); });
       dotsWrap.appendChild(d);
       return d;
@@ -245,7 +267,7 @@
     const restart = tick; // 手で動かしたら、そこから数え直す
     const renderToggle = () => {
       root.classList.toggle('is-paused', !playing);
-      toggle.setAttribute('aria-label', playing ? '自動切り替えを停止' : '自動切り替えを再生');
+      toggle.setAttribute('aria-label', playing ? T.pause : T.play);
     };
     toggle.addEventListener('click', () => { playing = !playing; renderToggle(); tick(); });
     root.addEventListener('mouseenter', () => { hovering = true; tick(); });
