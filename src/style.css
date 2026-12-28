@@ -1108,6 +1108,9 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   transition:transform 1.1s var(--ease), filter .5s var(--ease);
   filter:saturate(.96);
 }
+/* リンクになったカードの「事例を読む」は、カードのどこに乗っても反応させる */
+.ach-card.is-link:hover .more-link{color:var(--c-peach-dk);border-color:var(--c-peach-dk)}
+.ach-card.is-link:hover .more-arrow{transform:translateX(6px)}
 .ach-card.is-link:hover .ach-img img{
   transform:scale(1.06);
   filter:saturate(1.05);
@@ -1176,10 +1179,10 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 }
 
 /* =========================================================
-   CASE（実績ページの事例・試作 2026-12-29）
+   CASE（実績の事例ページ /achievements/<slug>/・試作 2026-12-29）
    1件の実績を「課題 → やったこと → 結果 → その後」の順に、数字と写真で見せる
    ========================================================= */
-.case{margin-bottom:clamp(88px, 11vw, 150px)}
+.case-page{padding-top:clamp(8px, 2vw, 24px)}
 .case-head{
   max-width:52em;
   padding-left:clamp(18px, 2.4vw, 32px);
@@ -1212,6 +1215,7 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 }
 /* 見出しは、意味の切れ目（.ib）以外では折り返さない */
 .case-title .ib,
+.case-step-body h2 .ib,
 .case-stat-label .ib{display:inline-block}
 .case-lead{
   margin-top:clamp(18px, 2.2vw, 26px);
@@ -1220,7 +1224,7 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   letter-spacing:.05em;
   color:var(--c-ink-soft);
 }
-.case-hero{margin-top:clamp(36px, 4.6vw, 60px)}
+.case-hero{margin:0}
 .case-hero img{
   width:100%;
   aspect-ratio:21/9;
@@ -1299,7 +1303,7 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-peach-dk);
 }
 .case-step-body{max-width:44em}
-.case-step-body h3{
+.case-step-body h2{
   font-family:var(--f-jp);
   font-weight:700;
   font-size:clamp(21px, 2.2vw, 27px);
@@ -1308,6 +1312,18 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-deep);
   margin-bottom:16px;
 }
+/* 段の中の小見出し */
+.case-step-body h3{
+  margin:clamp(36px, 4.4vw, 52px) 0 12px;
+  padding-left:14px;
+  border-left:3px solid var(--c-peach);
+  font-family:var(--f-jp);
+  font-weight:700;
+  font-size:clamp(17px, 1.7vw, 20px);
+  line-height:1.6;
+  letter-spacing:.08em;
+  color:var(--c-deep);
+}
 .case-step-body p{
   font-size:16px;
   line-height:2.05;
@@ -1315,7 +1331,91 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-ink-soft);
 }
 .case-step-body p + p{margin-top:1em}
+.case-step-body .case-pitch{margin:22px 0 26px}
+.case-pitch li{grid-template-columns:3em 8.5em 1fr}
 .case-photo{margin-top:clamp(24px, 3vw, 34px)}
+.case-photos{
+  margin-top:clamp(24px, 3vw, 34px);
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:14px;
+}
+.case-photos img{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.95);
+}
+/* 賞（2つ並び） */
+.case-awards{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:16px;
+}
+.case-award{
+  padding:24px 24px 26px;
+  background:var(--c-bg);
+  border:1px solid var(--c-line);
+  border-top:3px solid var(--c-peach);
+}
+.case-step-body .case-award-name{
+  margin:0 0 12px;
+  padding:0;
+  border:0;
+  font-size:14px;
+  letter-spacing:.24em;
+  color:var(--c-peach-dk);
+}
+.case-step-body .case-award-who{
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--c-deep);
+  margin-bottom:10px;
+}
+.case-award-who span{
+  display:block;
+  margin-top:2px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--c-mute);
+}
+.case-step-body .case-award p:last-child{font-size:15px;line-height:1.95}
+/* いちばんの成果（目立たせる枠） */
+.case-highlight{
+  margin:6px 0 0;
+  display:grid;
+  grid-template-columns:minmax(0, 15em) minmax(0, 1fr);
+  background:var(--c-peach-lt);
+  border-left:3px solid var(--c-peach-dk);
+}
+.case-highlight-img{margin:0;background:var(--c-bg)}
+.case-highlight-img img{
+  width:100%;height:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  display:block;
+}
+.case-highlight-text{padding:clamp(22px, 2.8vw, 34px)}
+.case-step-body .case-highlight-label{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.24em;
+  color:var(--c-accent);
+}
+.case-step-body .case-highlight-title{
+  margin:8px 0 14px;
+  font-size:clamp(22px, 2.5vw, 30px);
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.06em;
+  color:var(--c-deep);
+}
+.case-highlight-text p + p{margin-top:0}
+.case-step-body .case-highlight-title + p{color:var(--c-ink)}
 .case-photo img{
   width:100%;
   aspect-ratio:16/9;
@@ -1360,35 +1460,22 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-peach-dk);
 }
 .case-timeline p{font-size:15.5px;line-height:1.95}
-.case-foot{
-  margin-top:clamp(40px, 5vw, 64px);
-  display:grid;
-  grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr);
-  gap:clamp(28px, 4vw, 64px);
-  align-items:start;
-}
-.case-foot .page-links{margin-top:0;flex-direction:column;align-items:flex-start}
-/* 事例の下に続くカード一覧の見出し */
-.ach-group-title{
-  margin-bottom:clamp(24px, 3vw, 36px);
-  font-family:var(--f-jp);
-  font-weight:700;
-  font-size:clamp(19px, 2vw, 23px);
-  letter-spacing:.16em;
-  color:var(--c-deep);
-}
+.more-link-wrap.case-links{margin-top:clamp(40px, 5vw, 60px)}
 @media (max-width:960px){
   .case-stats{grid-template-columns:repeat(2, 1fr)}
   .case-stats li:nth-child(3){border-left:0}
   .case-stats li:nth-child(n+3){border-top:1px solid var(--c-line)}
   .case-step{grid-template-columns:1fr;gap:18px}
-  .case-foot{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .case-hero img{aspect-ratio:4/3}
   .case-lead{font-size:16px}
   .case-step-body p{font-size:15.5px}
   .case-timeline li{grid-template-columns:1fr;gap:2px}
+  .case-photos,
+  .case-awards,
+  .case-highlight{grid-template-columns:1fr}
+  .case-highlight-img img{aspect-ratio:16/9}
 }
 @media (max-width:360px){
   .case-stats li{padding-left:8px;padding-right:8px}
