@@ -2,6 +2,14 @@
 
 コミット（`c`/`cp`）のたびに、**このファイルの先頭**に新しいエントリを追記する。worklog追記とコミットは同じコミットに含めること（追記漏れのままpushしない）。
 
+### 2026-12-29 タスク表：英語版を完了にする（関連タスク: docs/tasks.md 英語版をつくる）
+- 内容: PR #7（英語版）がマージされ本番に出たので、`docs/tasks.md` の英語版の行を「完了」にした（Notionのタスクも完了に更新）。配信先のドキュメントの行に PR #9 を書いた。あわせて、りんの「いろいろpushして綺麗にして」で、マージ済みのブランチ7本（PR #1〜#7）を手元とGitHubから消し、#8 のベースを `main` に変えた
+- コミット: 本コミット
+- 確認: `git branch -r --merged origin/main` で7本とも `main` に入っていること、開いているPR（#8・#9）のベースが `main` であること
+- 次にやること: PR #9 のレビューとマージ（りん）
+
+---
+
 ### 2026-12-29 配信先（Cloudflare Pages）に合わせてドキュメントを直す（関連タスク: docs/tasks.md 配信先（Cloudflare Pages）に合わせてドキュメントを直す）
 - 内容: りんから「配信先を移した、ドキュメントも直して」。2026-10-06に作ってpushしていなかった `docs/post-deploy-update`（本番公開後の運用ドキュメント・`docs/update-guide.md`）を最新の `main` に載せ直し（`docs/tasks.md` の衝突は、10月の完了の記録と、12月の行の両方を残して解決）、Render の記述を Cloudflare Pages に書き換えた。対象: `CLAUDE.md`（ホスティング・プレビュー・旧Render・本番反映・公開される範囲）、`AGENTS.md`（承認が必要な設定変更・本番とプレビュー・hookが止める条件）、`README.md`（反映の流れ・ロールバック・アカウント表）、`docs/update-guide.md`（手順7を自動に、残っていること）、`docs/tasks.md`、`docs/content-plan.md`（現状とクリーンURLの追記）、hookの理由文。Render の GitHub 連携の復旧と「Payment failed」の件は、移したことで不要になったので外し、旧Renderの後始末を残課題にした。過去の作業の記録・当時の判断の記録（`docs/prompts/` を含む）は、そのまま残した。あわせて、CSS・JSの `?v=` の説明（`CLAUDE.md`・`README.md`・`docs/update-guide.md`）を、英語版のときに1か所にまとめた `build.js` の `ASSET_VERSION` に合わせた。手元の `AGENTS.md` の未コミットの変更（10/9 の Codex 向けの追記）は含めていない
 - コミット: 本コミット
