@@ -1283,6 +1283,23 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   display:block;
   filter:saturate(.96);
 }
+/* 文字が入った絵（告知ビジュアル等）は切り出さずに全体を見せ、左右の余白に同じ絵をぼかして敷く */
+.case-hero.is-poster{position:relative;overflow:hidden;background:var(--c-bg-soft)}
+.case-hero.is-poster .case-hero-backdrop{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+  filter:blur(28px) saturate(1.05);
+  transform:scale(1.2);
+  opacity:.6;
+}
+.case-hero.is-poster img:not(.case-hero-backdrop){
+  position:relative;
+  object-fit:contain;
+  object-position:50% 50%;
+  filter:none;
+}
 /* 数字の帯 */
 .case-stats{
   list-style:none;

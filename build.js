@@ -22,7 +22,7 @@ const DIST = path.join(ROOT, "dist");
 const SITE = "https://www.momoshita.jp";
 
 // CSS・JSを変えたら日付を上げる（ブラウザに古いファイルを使わせないため）
-const ASSET_VERSION = "20261228";
+const ASSET_VERSION = "20261229";
 
 // 言語ごとの設定。partials はその言語で使う head の言語別部分（seo.html）・header・footer の置き場所
 const LANGS = {
