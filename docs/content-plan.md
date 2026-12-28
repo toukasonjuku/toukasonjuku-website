@@ -38,7 +38,7 @@
 - **MVVページ**: Mission・Vision・5つのバリュー
   - 2026-09-30、りんの指示で「1ページには1つのテーマだけを書く」方針に変更。それまでは理念ページに成り立ち・MVVを統合する計画だった。ヘッダー・フッターのメニュー項目と詳細ページを1対1で対応させる
 - **活動内容ページ**: 定例会／ももした道場ビジネス／ももした道場（TEC）／遊びイベント／各役職紹介
-- **実績ページ**: AIワークショップ／サークルコラボ／高校出張ワークショップ／岡大おいとまハッカソン／学長と語るハロウィーンパーティー（2026-12-29時点。協生農法PJは2026-12-26に、外部イベントは書くことがないため2026-12-29に削除）。5件すべて、カードから事例ページ（`/achievements/<slug>/`、1件を「課題 → やったこと（解決策）→ 結果（現状）→ その後（展望）」で見せる）へ飛ぶ（2026-12-29・試作）。中身ができているのはハロウィンだけで、ほかの4件（`ai-workshop` `circle-collab` `highschool-workshop` `oitoma-hackathon`）は `[要確認]` の枠で場所を示したモック。特設サイトへのリンクは事例ページの中に置く
+- **実績ページ**: AIワークショップ／サークルコラボ／高校出張ワークショップ／岡大おいとまハッカソン／学長と語るハロウィーンパーティー（2026-12-29時点。協生農法PJは2026-12-26に、外部イベントは書くことがないため2026-12-29に削除）。5件すべて、カードから事例ページ（`/achievements/<slug>/`、1件を「課題 → やったこと（解決策）→ 結果（現状）→ その後（展望）」で見せる）へ飛ぶ（2026-12-29・試作）。中身ができているのはハロウィンとAIワークショップ（`ai-workshop`、2026-12-29。桃下村塾は主催ではなく丸五ゴム工業株式会社のお手伝い）で、ほかの3件（`circle-collab` `highschool-workshop` `oitoma-hackathon`）は `[要確認]` の枠で場所を示したモック。特設サイトへのリンクは事例ページの中に置く
 - **展望ページ**: OCS／高校出張／スポンサーお願い
 - **コンタクト**: 全ページ共通フッター＋トップページ末尾にもセクション
 
@@ -92,7 +92,7 @@
 - `top/`: トップだけで使う写真（`flyer.jpg`＝ヒーロー背景）
 - `philosophy/`: `meeting.jpg` `phil-tree.png` `phil-jinzai.png`
 - `activities/`: `activity-01〜03.jpg` `dojo-tech.jpg` `event-planning.jpg` `code.jpg` `ou-palette.jpg` `presentation.jpg`
-- `achievements/`: `ach-tech.jpg` `ach-circle.jpg` `highschool-workshop.jpg` `oitoma-hackathon.jpg`（旧 `activities/event-collab.jpg`） `halloween-party.jpg`（特設サイトのロゴ・学長イラスト・お菓子の素材で作ったサムネイル）。`ach-kyosei.jpg` は協生農法PJの削除で未使用（ファイルは残している）
+- `achievements/`: `ai-workshop-pi.jpg` `ai-workshop-led.jpg` `ai-workshop-venue.jpg`（AIワークショップの事例ページ。りん提供・2026-12-29。会場の写真はスクリーンの文字をぼかした）、`ach-tech.jpg` `ach-circle.jpg` `highschool-workshop.jpg` `oitoma-hackathon.jpg`（旧 `activities/event-collab.jpg`） `halloween-party.jpg`（特設サイトのロゴ・学長イラスト・お菓子の素材で作ったサムネイル）。`ach-kyosei.jpg` は協生農法PJの削除で未使用（ファイルは残している）
 - `origin/`: `members.jpg`（成り立ちページ末尾の集合写真。2026-10-05追加）
 - `future/`: `hero.jpg`（展望ページとトップの展望セクション背景）
 - `news/`: 記事の写真ができた時点で作る（空フォルダはgitで管理できないため未作成）
