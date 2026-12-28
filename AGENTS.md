@@ -4,7 +4,7 @@
 
 ## 役割分担
 
-- **人間（りん）**: 方針決定、コンテンツの事実確認・承認、Notionでのタスク管理、外部サービス（Render/GitHub組織/ドメイン等）の権限を持つ操作
+- **人間（りん）**: 方針決定、コンテンツの事実確認・承認、Notionでのタスク管理、外部サービス（Cloudflare Pages/GitHub組織/ドメイン等）の権限を持つ操作
 - **AIエージェント**: 実装のほぼ全て。ページ作成・コード変更・ローカルでの動作検証・git管理（ローカルコミットまで）・進捗記録
 
 ## 自律的に進めてよいこと（承認不要・都度聞かずに実行する）
@@ -19,7 +19,7 @@
 
 - `git push`（ブランチを問わず）
 - `main` へのマージ
-- Renderダッシュボードの設定変更（Build Command / Publish Directory 等）
+- Cloudflare Pages の設定変更（ビルドの設定・本番のブランチ・独自ドメイン等）
 - `docs/content-plan.md` やNotionに書かれていない事実（数字・固有名詞・日程・金額等）を、AIが独自に決めて本文へ書くこと。**代わりに本文中に `[要確認: ○○]` と明記し、レビュー時にまとめて確認する**
 - 既存ファイルの削除、大規模なリライト（構造ごと書き換えるような変更）
 
@@ -51,10 +51,10 @@
 
 - **AIが編集を行った作業単位（意味のあるまとまりが完了するたび）ごとに、確認を挟まず自動で `docs/worklog.md` の先頭にエントリを追記し、`git add` + `git commit` を実行する。**worklog追記とコミットは同じコミットに含める。書式は `docs/worklog.md` 冒頭のテンプレート通り（タスクID併記・証跡=コミットSHAと確認内容・次にやること）
 - **push は自動化しない。** リモートへの反映（`git push`）は、その都度ユーザーに確認してから行う
-- **`main` は本番。** `main` の内容が Render で `node build.js` → `dist/` として公開される（2026-10-06〜。Build Command=`node build.js` / Publish Directory=`dist`）。AIは `main` へ直接pushしない。作業ブランチを切ってコミットし、push（要確認）→ PR作成 → **マージはりんが行う**
-- Renderのビルド設定（Build Command / Publish Directory）を変えると、`docs/`・`CLAUDE.md`・`AGENTS.md`・`src/` 等が一般公開されるおそれがある。変更する場合は必ずりんの合意を得る
-- 2026-10-06時点でRenderのGitHub連携が切れており、マージしても自動デプロイされない。マージ後にりんがRenderで Manual Deploy → Deploy latest commit を押す必要がある（連携を直したらこの行を削除する）
-- **安全装置**: `main` を対象にした `git push` は `.claude/settings.json` のhook（`.claude/hooks/block-main-push.sh`）で技術的にもブロックされている。このhookはコマンド中の「main」という語に反応するため、PR作成（`gh pr create --base main`）なども止まることがある。**hookを回避する書き方（文字列のエンコード等）はしない。** 止まった操作が必要なら、りんに実行を頼むか、事前に確認を取る。解除が必要な場合はプロジェクトオーナーに相談する
+- **`main` は本番。** `main` の内容が Cloudflare Pages でビルドされ、`dist/` の中身が www.momoshita.jp として公開される（マージすると自動で反映）。AIは `main` へ直接pushしない。作業ブランチを切ってコミットし、push（要確認）→ PR作成 → **マージはりんが行う**
+- Cloudflare Pages のビルドの設定（Build command / 出力先）を変えると、`docs/`・`CLAUDE.md`・`AGENTS.md`・`src/` 等が一般公開されるおそれがある。変更する場合は必ずりんの合意を得る
+- `main` 以外のブランチは、pushするたびに Cloudflare Pages がプレビューを作る（`https://<ブランチ名の / を - にしたもの>.toukasonjuku-website.pages.dev`）。**URLを知っていれば誰でも開ける**ので、まだ公開できない内容（`[要確認]` の残ったモック等）をpushするときは、そのことをりんに伝える
+- **安全装置**: `main` を対象にした `git push` は `.claude/settings.json` のhook（`.claude/hooks/block-main-push.sh`）で技術的にもブロックされている。このhookは、`git push` と同じコマンドの中に「main」という語があると止める（例: `git push … && gh pr create --base main`）。pushとPR作成は別のコマンドに分ける（`gh pr create --base main` だけなら止まらない）。**hookを回避する書き方（文字列のエンコード等）はしない。** 止まった操作が必要なら、りんに実行を頼むか、事前に確認を取る。解除が必要な場合はプロジェクトオーナーに相談する
 
 ## タスク管理
 

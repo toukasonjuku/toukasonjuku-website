@@ -4,14 +4,14 @@
 
 - **公開URL**: https://www.momoshita.jp
 - **GitHub**: https://github.com/toukasonjuku/toukasonjuku-website
-- **ホスティング**: Render（Static Site）
+- **ホスティング**: Cloudflare Pages
 
 ---
 
 ## 1. これは何か
 
 HTML / CSS / JavaScript だけで作られた、トップ＋詳細ページのマルチページ構成のサイトです（2026-10-06公開）。
-React などのフレームワークや npm のパッケージは使っていません。全ページ共通のヘッダー・フッターを1か所で管理するため、Node.js の標準機能だけで書いた小さなビルドスクリプト（`build.js`）で、ページの部品を組み立てて `dist/` に完成品を出力します。Render はこの `dist/` を公開しています。
+React などのフレームワークや npm のパッケージは使っていません。全ページ共通のヘッダー・フッターを1か所で管理するため、Node.js の標準機能だけで書いた小さなビルドスクリプト（`build.js`）で、ページの部品を組み立てて `dist/` に完成品を出力します。Cloudflare Pages はこの `dist/` の中身を公開しています。
 
 | URL | ページ |
 |---|---|
@@ -68,19 +68,15 @@ python3 -m http.server 5173 --directory dist    # 確認用のサーバーを起
 `main` ブランチの内容がそのまま本番になります。直接 `main` にpushせず、作業用のブランチからPRを出してマージする運用にしています。
 
 1. 作業用のブランチを作って編集・コミットし、GitHubにpushする
-2. GitHubでPRを作り、内容を確認してマージする
-3. Render が `main` の更新を検知し、`node build.js` を実行して `dist/` を公開する（数分）
+2. Cloudflare Pages が、そのブランチのプレビューを作る（`https://<ブランチ名の / を - にしたもの>.toukasonjuku-website.pages.dev`。PRの画面の「Cloudflare Pages」のチェックからも開けます）
+3. GitHubでPRを作り、内容を確認してマージする
+4. Cloudflare Pages が `main` の更新を検知し、サイトを組み立てて本番に公開する（数分。作業は不要）
 
-> **2026-10-06時点の注意**: RenderとGitHubの連携が切れているため、3は自動で動きません。マージ後に Render の画面で **Manual Deploy → Deploy latest commit** を押してください。Renderの設定から `toukasonjuku` 組織にRenderのGitHubアプリを入れ直すと、自動に戻ります。
+プレビューのURLは、知っていれば誰でも開けます。まだ公開できない内容を渡す相手には気をつけてください。
 
-Renderの設定は次のとおりです（変更しないこと）。
+Cloudflare Pages のビルドの設定は変えないでください。出力先が `dist` 以外になると、`docs/` などの内部のファイルが公開されるおそれがあります（ビルドコマンドの設定値は、ダッシュボードでは未確認）。
 
-| 項目 | 値 |
-|---|---|
-| Build Command | `node build.js` |
-| Publish Directory | `dist` |
-
-表示がおかしくなったときは、Render の Events から前回のデプロイを選んで **Rollback** すると元に戻せます。
+表示がおかしくなったときは、Cloudflare Pages のダッシュボードの Deployments から前の本番デプロイを選んで **Rollback** すると元に戻せます（Cloudflare の公式ドキュメント: https://developers.cloudflare.com/pages/configuration/rollbacks/ ）。
 
 ---
 
@@ -107,7 +103,7 @@ Renderの設定は次のとおりです（変更しないこと）。
 | `--c-deep` | 見出しなどの濃い文字色 |
 | `--c-tech` / `--c-tech-mid` | 背景の方眼・回路グラフィックの紺色 |
 
-CSSを編集したときは、`src/partials/head.html` の `style.css?v=○○` の値を新しくすると、閲覧者に確実に新しいデザインが届きます。
+CSSやJSを編集したときは、`build.js` の `ASSET_VERSION`（日付）を新しくすると、閲覧者に確実に新しいデザインが届きます。
 
 ---
 
@@ -115,10 +111,11 @@ CSSを編集したときは、`src/partials/head.html` の `style.css?v=○○` 
 
 | サービス | 用途 | アカウント・状態 |
 |---|---|---|
-| GitHub | ソースコード管理 | 組織 `toukasonjuku`（旧名 `Toukasonjuku-AI`。Renderの画面には旧名で表示される） |
-| Render | サイトの公開 | Static Site `toukasonjuku-website`。2026-10-06時点で「Payment failed（支払い失敗）」の警告あり・GitHub連携が切れている |
+| GitHub | ソースコード管理 | 組織 `toukasonjuku`（旧名 `Toukasonjuku-AI`） |
+| Cloudflare Pages | サイトの公開・自動デプロイ・プレビュー | プロジェクト `toukasonjuku-website`。アカウントの持ち主は未確認 |
+| Render（旧） | 以前の公開先 | `toukasonjuku-website.onrender.com` に、更新の止まった古い1ページ版が残っている。止めるか消すかは未定 |
 | Google Search Console | 検索結果の管理・順位確認 | 2026-10-06、団体のGoogleアカウントで `https://www.momoshita.jp/` を登録し直した。以前の登録アカウントは不明 |
-| 独自ドメイン | www.momoshita.jp | 取得済み・Renderに接続済み |
+| 独自ドメイン | www.momoshita.jp | 取得済み・Cloudflare Pages に接続済み（`www` は `toukasonjuku-website.pages.dev` へのCNAME。`momoshita.jp` は `www` へ転送） |
 
 パスワードなどの秘密情報は、このファイルにもNotionにも書かないでください。
 

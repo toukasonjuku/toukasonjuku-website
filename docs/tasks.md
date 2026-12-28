@@ -70,6 +70,7 @@
 | sitemap.xml / SEO設定のマルチページ対応 | 完了 | 2026-10-05、全ページの説明文を統一ルールで書き直し、`sitemap.xml`をお知らせ記事2件を含む10ページに更新。2026-10-06、本番公開。団体のGoogleアカウントでSearch Consoleに登録し直し（確認タグをPR #2で追加）、`sitemap.xml`を送信 |
 | Render上での動作確認・デプロイ | 完了 | 2026-10-06、RenderのBuild Command=`node build.js` / Publish Directory=`dist` に切り替え、PR #1をマージして手動デプロイ。全10ページ200・`/docs/`等の内部ファイルは404を本番で確認。**残課題**: RenderのGitHub連携が切れていて自動デプロイが動かない（`toukasonjuku`組織にRenderのGitHubアプリ未インストール）／Renderに「Payment failed」の警告（前任者に確認中） |
 | Activities・Achievementsの項目を入れ替える | 進行中 | 2026-12-22りんの指示。道場（ビジネス）は月曜・（TEC）は水曜。「イベント・コラボレーション」をやめ、OUパレット（通年）・プレゼン練習会（不定期）を追加。トップのActivitiesのカードは `/activities/#id` へのリンク。2026-12-26、岡大おいとまハッカソンと学長と語るハロウィーンパーティーはAchievementsへ移した。Achievementsは協生農法PJを削除、「AIワークショップ」「高校出張ワークショップ」に改名、全カードに写真。りんのレビュー待ち |
+| 配信先（Cloudflare Pages）に合わせてドキュメントを直す | 進行中 | 2026-12-29りんの指示（「配信先を移した、ドキュメントも直して」）。ブランチ `docs/post-deploy-update`（10月の公開後の運用ドキュメントを最新の `main` に載せ直し、Render の記述を Cloudflare Pages に書き換え）。りんのレビュー・PR待ち |
 | トップのActivities・Achievementsを横に流れる表示にする（JAF Mate型） | 進行中 | 2026-10-05りんが決定・実装済み・りんのレビュー待ち。自動切り替え5秒、外部ライブラリなし（`src/script.js`）。詳細ページの一覧は対象外 |
 | 公開前最終チェック | 未着手 | |
 | GitHub PAT（個人アクセストークン）のローテーション | 完了 | 2026-08-26追加、2026-09-06完了確認。Notion本文のトークン記載は削除済み、パスワードマネージャー管理に移行済み |
@@ -91,8 +92,8 @@
 - [x] Render Dashboardの Build Command / Publish Directory 変更（`node build.js` / `dist`）（2026-10-06）
 - [x] `main` へのマージ（PR #1、2026-10-06、りんがマージ）→ Renderで手動デプロイ
 - [x] デプロイ後、クリーンURLの確認（`/philosophy/` も `/philosophy` も200。リライトルール不要）（2026-10-06）
-- [ ] RenderのGitHub連携の復旧（自動デプロイを戻す）
-- [ ] Renderの「Payment failed」の解消（前任者・アカウントの持ち主の対応が必要）
+- [x] 配信先を Cloudflare Pages に移す（移した日は記録なし。2026-12-29、本番の配信元が Cloudflare Pages であることと、`main` へのマージで自動でデプロイされること〈PR #6 のマージの31秒後に開始。GitHubのチェックの記録〉を確認。これにより、Render の GitHub 連携の復旧と「Payment failed」の件は不要になった）
+- [ ] 旧Render（`toukasonjuku-website.onrender.com`）の後始末。古い1ページ版と、ルート直下の `README.md`・`make_qr.py` が今も開ける。サービスを止めるか消すか（りんの判断・Renderのアカウントの持ち主の対応が必要）
 
 ---
 

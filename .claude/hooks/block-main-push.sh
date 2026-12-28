@@ -32,7 +32,7 @@ if [ "$is_main" -eq 0 ]; then
 fi
 
 if [ "$is_main" -eq 1 ]; then
-  reason='main ブランチへの git push は AGENTS.md の運用ルールによりブロックされています。理由: main は本番で、Render が main をビルドして www.momoshita.jp に公開します。作業ブランチから PR を作り、マージはユーザー（りん）が行ってください。'
+  reason='main ブランチへの git push は AGENTS.md の運用ルールによりブロックされています。理由: main は本番で、Cloudflare Pages が main をビルドして www.momoshita.jp に公開します。作業ブランチから PR を作り、マージはユーザー（りん）が行ってください。'
   jq -n --arg reason "$reason" '{
     systemMessage: ("main へのgit pushをブロックしました: " + $reason),
     hookSpecificOutput: {

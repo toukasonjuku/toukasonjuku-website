@@ -12,12 +12,12 @@
 | 2 | 最新の `main` から作業ブランチを作り、編集 → `node build.js` → スクリーンショットで確認 → `docs/worklog.md` 追記 → コミット | AI |
 | 3 | 何を変えたか・`[要確認]` 箇所を報告する | AI |
 | 4 | ローカル（`http://localhost:5173/`）で見て、OK／修正を伝える | りん |
-| 5 | 作業ブランチのpush（実行前に確認を取る）→ PR作成 | AI |
-| 6 | GitHubでPRを確認して **Merge** | りん |
-| 7 | Renderで **Manual Deploy → Deploy latest commit**（※） | りん |
+| 5 | 作業ブランチのpush（実行前に確認を取る）→ PR作成。Cloudflare Pages がプレビューのURLを作るので、それも伝える | AI |
+| 6 | プレビューとPRを確認して **Merge** | りん |
+| 7 | Cloudflare Pages が自動でビルドし、本番に反映する（数分） | 自動 |
 | 8 | 公開サイトに反映されたか、外からアクセスして確認する | AI |
 
-※ 2026-10-06時点でRenderとGitHubの連携が切れているため、マージしても自動では反映されない。連携を直せば7は不要になる（`main` へのマージだけで自動デプロイされる）。
+プレビューのURL（`https://<ブランチ名の / を - にしたもの>.toukasonjuku-website.pages.dev`）は、知っていれば誰でも開ける。
 
 `main` は本番そのもの。AIは `main` に直接pushしない（hookでもブロックしている）。マージは必ずりんが行う。
 
@@ -40,7 +40,7 @@
 | 写真の差し替え | 写真を `images/` のページ別フォルダに配置し、該当ページ（とトップ）の参照を書き換え。同名で差し替えるときは `?v=数字` を付ける |
 | 文言の修正 | 該当ページとトップの同じ箇所を修正。説明文（`<!--meta-->`）に関わる場合はそれも直す |
 | ページの追加・削除 | ページ作成に加え、ヘッダー（PC・スマホ）・フッターのメニュー、トップの該当セクション、`sitemap.xml` を更新 |
-| デザインの変更 | `src/style.css` を変更し、`src/partials/head.html` の `style.css?v=…` を今より新しい値にする |
+| デザインの変更 | `src/style.css` を変更し、`build.js` の `ASSET_VERSION` を今より新しい値にする |
 
 ---
 
@@ -51,7 +51,6 @@
 
 ---
 
-## 5. 先に片付けておくとよいこと（2026-10-06時点）
+## 5. 残っていること（2026-12-29時点）
 
-- RenderとGitHubの連携の復旧（`toukasonjuku` 組織にRenderのGitHubアプリを入れる）→ 手順7が不要になる
-- Renderの「Payment failed（支払い失敗）」の解消（前任者・アカウントの持ち主の対応が必要）
+- 配信は Render から Cloudflare Pages に移った。旧Render（`toukasonjuku-website.onrender.com`）には古い1ページ版が残っているので、サービスを止めるか消すかを決める（Renderのアカウントの持ち主の対応が必要）
