@@ -1365,6 +1365,19 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   color:var(--c-deep);
   margin-bottom:16px;
 }
+/* 段の冒頭に置く、問題を表す一言（課題の段など） */
+.case-step-body .case-quote{
+  margin:4px 0 22px;
+  padding-left:16px;
+  border-left:3px solid var(--c-peach);
+  font-family:var(--f-jp);
+  font-size:clamp(18px, 1.9vw, 23px);
+  font-weight:600;
+  line-height:1.7;
+  letter-spacing:.06em;
+  color:var(--c-peach-dk);
+}
+.case-quote .ib{display:inline-block}
 /* 段の中の小見出し */
 .case-step-body h3{
   margin:clamp(36px, 4.4vw, 52px) 0 12px;
