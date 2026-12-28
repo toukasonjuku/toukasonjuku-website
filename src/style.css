@@ -1076,8 +1076,16 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   grid-template-columns:repeat(6, 1fr);
   gap:22px;
 }
-/* 実績は6件なので、3枚×2段にそろえる（4列のときは2枚×3段） */
+/* 1枚が2列ぶん。PCは1段に3枚、タブレット（4列）は2枚 */
 .ach-grid > .ach-card{grid-column:span 2}
+/* 最後の段が埋まらないときは中央に寄せる（実績は5件: PCは3枚＋2枚、タブレットは2枚＋2枚＋1枚） */
+@media (min-width:1081px){
+  .ach-grid > .ach-card:nth-child(3n+1):nth-last-child(2){grid-column:2 / span 2}
+  .ach-grid > .ach-card:nth-child(3n+1):last-child{grid-column:3 / span 2}
+}
+@media (min-width:761px) and (max-width:1080px){
+  .ach-grid > .ach-card:nth-child(odd):last-child{grid-column:2 / span 2}
+}
 
 .ach-card{
   position:relative;
@@ -1224,7 +1232,49 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   letter-spacing:.05em;
   color:var(--c-ink-soft);
 }
+.case-owner{
+  margin-top:18px;
+  display:flex;align-items:baseline;gap:14px;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--c-deep);
+}
+.case-owner span{
+  font-size:12.5px;
+  letter-spacing:.2em;
+  color:var(--c-peach-dk);
+}
 .case-hero{margin:0}
+/* 取り組みそのものの説明（サークルコラボとは、など） */
+.case-about{
+  margin-top:clamp(36px, 4.6vw, 56px);
+  padding:clamp(24px, 3vw, 38px) clamp(22px, 3vw, 40px);
+  background:var(--c-peach-lt);
+  border-left:3px solid var(--c-peach-dk);
+}
+.case-about-label{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.24em;
+  color:var(--c-accent);
+}
+.case-about-title{
+  margin:8px 0 12px;
+  font-size:clamp(21px, 2.3vw, 28px);
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.06em;
+  color:var(--c-deep);
+}
+.case-about p:last-child{
+  max-width:46em;
+  font-size:16px;
+  line-height:2;
+  letter-spacing:.04em;
+  color:var(--c-ink);
+}
+.case-about + .case-stats{margin-top:clamp(36px, 4.6vw, 56px)}
 .case-hero img{
   width:100%;
   aspect-ratio:21/9;
@@ -1268,6 +1318,9 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   letter-spacing:.08em;
   color:var(--c-ink-soft);
 }
+/* モック: 数字がまだ決まっていない帯（3つ並び・数字は薄く） */
+.case-stats.is-draft{grid-template-columns:repeat(3, 1fr)}
+.case-stats.is-draft .case-stat-num{color:var(--c-line)}
 .case-note{
   margin-top:12px;
   font-size:12.5px;
@@ -1461,10 +1514,52 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
 }
 .case-timeline p{font-size:15.5px;line-height:1.95}
 .more-link-wrap.case-links{margin-top:clamp(40px, 5vw, 60px)}
+/* モック: 写真が入る場所 */
+.case-photo-empty{
+  margin-top:clamp(24px, 3vw, 34px);
+  aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  background:var(--c-bg-soft);
+  border:1px dashed var(--c-peach);
+  font-family:var(--f-sans);
+  font-size:14px;
+  line-height:1.9;
+  letter-spacing:.06em;
+  color:var(--c-mute);
+}
+/* 担当（クレジット） */
+.case-credit{
+  margin-top:clamp(40px, 5vw, 60px);
+  border-top:1px solid var(--c-deep);
+}
+.case-credit > div{
+  display:grid;
+  grid-template-columns:10em 1fr;
+  gap:16px;
+  padding:14px 4px;
+  border-bottom:1px solid var(--c-line);
+}
+.case-credit dt{
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.14em;
+  line-height:1.9;
+  color:var(--c-peach-dk);
+}
+.case-credit dd{
+  font-size:15.5px;
+  line-height:1.9;
+  letter-spacing:.04em;
+  color:var(--c-ink);
+}
 @media (max-width:960px){
   .case-stats{grid-template-columns:repeat(2, 1fr)}
   .case-stats li:nth-child(3){border-left:0}
   .case-stats li:nth-child(n+3){border-top:1px solid var(--c-line)}
+  .case-stats.is-draft{grid-template-columns:1fr}
+  .case-stats.is-draft li{border-left:0}
+  .case-stats.is-draft li + li{border-top:1px solid var(--c-line)}
   .case-step{grid-template-columns:1fr;gap:18px}
 }
 @media (max-width:560px){
@@ -1476,6 +1571,7 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   .case-awards,
   .case-highlight{grid-template-columns:1fr}
   .case-highlight-img img{aspect-ratio:16/9}
+  .case-credit > div{grid-template-columns:1fr;gap:2px}
 }
 @media (max-width:360px){
   .case-stats li{padding-left:8px;padding-right:8px}

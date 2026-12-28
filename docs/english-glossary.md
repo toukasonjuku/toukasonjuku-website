@@ -31,7 +31,7 @@
 | OUパレット | OU Palette | 決めた |
 | OUミート／OUマッチ | OU Meet / OU Match | 確認済み（りんの別リポジトリ okadai-avatar-koryu-proto の README） |
 | プレゼン練習会 | Presentation Practice | 決めた |
-| AIワークショップ／サークルコラボ／高校出張ワークショップ／外部イベント | AI Workshops / Club Collaborations / High School Workshops / External Events | 決めた |
+| AIワークショップ／サークルコラボ／高校出張ワークショップ | AI Workshops / Club Collaborations / High School Workshops | 決めた |
 | 岡大おいとまハッカソン | Okadai Oitoma Hackathon | 決めた |
 | おいとま（学内LLM） | Oitoma | 決めた |
 | 那須学長と語る HALLOWEEN PARTY | HALLOWEEN PARTY with President Nasu | 決めた |
