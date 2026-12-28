@@ -121,6 +121,21 @@
     });
   });
 
+  // ---- OCS開催までの日数（data-countdown="YYYY-MM-DD"）。開催日は「本日開催」、過ぎたら出さない ----
+  document.querySelectorAll('[data-countdown]').forEach(el => {
+    const [y, m, d] = el.dataset.countdown.split('-').map(Number);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((new Date(y, m - 1, d) - today) / 86400000);
+    if (days > 0) {
+      el.querySelector('[data-countdown-num]').textContent = days;
+      el.hidden = false;
+    } else if (days === 0) {
+      el.textContent = '本日開催';
+      el.hidden = false;
+    }
+  });
+
   // ---- 横に流れるカード（JAF Mate型カルーセル） ----
   // 中央に1枚を大きく、左右に前後のカードを少し見せる。一定間隔で自動的に次へ進む。
   // マウスを乗せている間・キーボード操作中・画面外にあるとき・タブが裏にあるときは止まる。
@@ -136,6 +151,8 @@
     root.classList.add('is-carousel');
     track.setAttribute('tabindex', '0');
     slides.forEach((s, i) => {
+      // リンクになっているカードは、読み上げでリンクとして伝わるよう役割を上書きしない
+      if (s.tagName === 'A') return;
       s.setAttribute('role', 'group');
       s.setAttribute('aria-roledescription', 'slide');
       s.setAttribute('aria-label', `${i + 1} / ${slides.length}`);
@@ -192,10 +209,21 @@
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(markActive);
     }, { passive: true });
-    // 中央以外のカードを押したら、そのカードを中央へ
-    slides.forEach((s, i) => s.addEventListener('click', () => {
-      if (i !== current) { goTo(i); restart(); }
-    }));
+    // 中央以外のカードを押したら、リンク先へは移らず、そのカードを中央へ（中央のカードはそのままリンクとして開く）。
+    // 判定は「押し始めたときに中央だったカード」で行う。押している間にカードが動いても、誤ってリンク先へ移らないようにするため
+    let pressedCurrent = -1;
+    slides.forEach((s, i) => {
+      s.addEventListener('pointerdown', () => { pressedCurrent = current; });
+      s.addEventListener('click', (e) => {
+        const base = pressedCurrent >= 0 ? pressedCurrent : current;
+        pressedCurrent = -1;
+        if (i !== base) { e.preventDefault(); goTo(i); restart(); }
+      });
+      // キーボード（Tab）でカードに移ったときは、そのカードを中央へ。マウスで押したときは上の処理に任せる
+      s.addEventListener('focus', () => {
+        if (i !== current && s.matches(':focus-visible')) goTo(i);
+      });
+    });
 
     ui.querySelector('.carousel-prev').addEventListener('click', () => { goTo(current - 1); restart(); });
     ui.querySelector('.carousel-next').addEventListener('click', () => { goTo(current + 1); restart(); });
