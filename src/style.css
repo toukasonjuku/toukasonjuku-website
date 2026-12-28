@@ -1274,7 +1274,6 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   letter-spacing:.04em;
   color:var(--c-ink);
 }
-.case-about + .case-stats{margin-top:clamp(36px, 4.6vw, 56px)}
 .case-hero img{
   width:100%;
   aspect-ratio:21/9;
@@ -1318,9 +1317,6 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   letter-spacing:.08em;
   color:var(--c-ink-soft);
 }
-/* モック: 数字がまだ決まっていない帯（3つ並び・数字は薄く） */
-.case-stats.is-draft{grid-template-columns:repeat(3, 1fr)}
-.case-stats.is-draft .case-stat-num{color:var(--c-line)}
 .case-note{
   margin-top:12px;
   font-size:12.5px;
@@ -1570,9 +1566,6 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   .case-stats{grid-template-columns:repeat(2, 1fr)}
   .case-stats li:nth-child(3){border-left:0}
   .case-stats li:nth-child(n+3){border-top:1px solid var(--c-line)}
-  .case-stats.is-draft{grid-template-columns:1fr}
-  .case-stats.is-draft li{border-left:0}
-  .case-stats.is-draft li + li{border-top:1px solid var(--c-line)}
   .case-step{grid-template-columns:1fr;gap:18px}
 }
 @media (max-width:560px){
