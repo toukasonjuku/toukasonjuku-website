@@ -1232,6 +1232,7 @@ body:has(.page-hero) .hamburger:not(.open) span{background:var(--c-ink)}
   letter-spacing:.05em;
   color:var(--c-ink-soft);
 }
+.case-name-note{margin-left:.8em;color:var(--c-mute);letter-spacing:.04em}
 .case-owner{
   margin-top:18px;
   display:flex;align-items:baseline;gap:14px;
