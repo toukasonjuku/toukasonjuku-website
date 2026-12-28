@@ -2,6 +2,23 @@
 
 コミット（`c`/`cp`）のたびに、**このファイルの先頭**に新しいエントリを追記する。worklog追記とコミットは同じコミットに含めること（追記漏れのままpushしない）。
 
+### 2026-12-29 タスク表：英語版を完了にする（関連タスク: docs/tasks.md 英語版をつくる）
+- 内容: PR #7（英語版）がマージされ本番に出たので、`docs/tasks.md` の英語版の行を「完了」にした（Notionのタスクも完了に更新）。配信先のドキュメントの行に PR #9 を書いた。あわせて、りんの「いろいろpushして綺麗にして」で、マージ済みのブランチ7本（PR #1〜#7）を手元とGitHubから消し、#8 のベースを `main` に変えた
+- コミット: 本コミット
+- 確認: `git branch -r --merged origin/main` で7本とも `main` に入っていること、開いているPR（#8・#9）のベースが `main` であること
+- 次にやること: PR #9 のレビューとマージ（りん）
+
+---
+
+### 2026-12-29 配信先（Cloudflare Pages）に合わせてドキュメントを直す（関連タスク: docs/tasks.md 配信先（Cloudflare Pages）に合わせてドキュメントを直す）
+- 内容: りんから「配信先を移した、ドキュメントも直して」。2026-10-06に作ってpushしていなかった `docs/post-deploy-update`（本番公開後の運用ドキュメント・`docs/update-guide.md`）を最新の `main` に載せ直し（`docs/tasks.md` の衝突は、10月の完了の記録と、12月の行の両方を残して解決）、Render の記述を Cloudflare Pages に書き換えた。対象: `CLAUDE.md`（ホスティング・プレビュー・旧Render・本番反映・公開される範囲）、`AGENTS.md`（承認が必要な設定変更・本番とプレビュー・hookが止める条件）、`README.md`（反映の流れ・ロールバック・アカウント表）、`docs/update-guide.md`（手順7を自動に、残っていること）、`docs/tasks.md`、`docs/content-plan.md`（現状とクリーンURLの追記）、hookの理由文。Render の GitHub 連携の復旧と「Payment failed」の件は、移したことで不要になったので外し、旧Renderの後始末を残課題にした。過去の作業の記録・当時の判断の記録（`docs/prompts/` を含む）は、そのまま残した。あわせて、CSS・JSの `?v=` の説明（`CLAUDE.md`・`README.md`・`docs/update-guide.md`）を、英語版のときに1か所にまとめた `build.js` の `ASSET_VERSION` に合わせた。手元の `AGENTS.md` の未コミットの変更（10/9 の Codex 向けの追記）は含めていない
+- コミット: 本コミット
+- 確認（2026-12-29）: `www.momoshita.jp` は `toukasonjuku-website.pages.dev` へのCNAME・`server: cloudflare`、`momoshita.jp` は `www` へ301。PR #6 のマージ（09:28:37Z）の31秒後に Cloudflare Pages のデプロイが自動で始まった（GitHubのチェックの記録）。PR #7・#8 のブランチにプレビュー（`feature-english.` / `feature-achievements-case.toukasonjuku-website.pages.dev`）があり、ログインなしで開ける。本番で `/docs/tasks.md`・`/CLAUDE.md`・`/README.md` を開くとトップのHTMLが返り、中身は出ない（`404.html` がないためのSPA扱い）。`/philosophy` は `/philosophy/` へ308。旧 `toukasonjuku-website.onrender.com` は古い1ページ版のままで、`README.md`・`make_qr.py` が開ける。hookは `git push` を含むコマンドだけを見ることを、スクリプトで確認
+- 未確認: Cloudflare Pages のビルドの設定値（Build command）・アカウントの持ち主・移した日
+- 次にやること: PRのレビューとマージ（りん）。#7（英語版）のマージ後の `main` に載せ直し、`CLAUDE.md` のファイル構成は英語版の行と10月の書き直しの両方を残した
+
+---
+
 ### 2026-12-28 英語版：学生の名前のローマ字と、DS部の英語名を入れる
 - 内容: りんから「MoriokaRin, IshikawaMira, MoriSumina」「DS: DataScience Club」と回答。英語版の記事2本（学長・理事ミーティング、ハロウィン）で漢字のままにしていた名前を、りんの書いた順（姓 → 名）で Morioka Rin / Ishikawa Mira / Mori Sumina にし、要確認のコメントを外した。DS Club を DataScience Club に改めた（実績、おいとまハッカソンの告知と開催報告）。`docs/english-glossary.md` も直した
 - コミット: 本コミット
@@ -243,6 +260,23 @@
 - 確認: 動作確認・検証した内容（自動テストが無いプロジェクトのため、ローカルサーバーでの目視確認が基本）
 - 次にやること: あれば
 ```
+
+---
+
+### 2026-10-06 「追加事項の更新の仕方」を手順書として新設（関連タスク: なし（運用ルールの整備））
+- 内容: りんの依頼で、公開後にサイトへ追加・修正するときの流れ（依頼→ブランチで実装→報告→ローカル確認→PR→りんがマージ→Renderで手動デプロイ→公開確認）、頼み方のコツ、よくある依頼とAIの作業範囲、Notionでのタスク管理を `docs/update-guide.md` にまとめた。README・CLAUDE.md・AGENTS.md から参照。Notionにも人向けの同内容のページを作成
+- コミット: 本コミット
+- 確認: リンク先のファイルが存在すること
+- 次にやること: 小さな変更をNotionに毎回記録するかをりんが決める
+
+---
+
+### 2026-10-06 本番公開後の運用ドキュメント更新（関連タスク: docs/tasks.md Render上での動作確認・デプロイ）
+- 内容: マルチページ版の本番公開（PR #1・#2）を受け、実態と食い違っていた説明を更新した。`README.md`（引き継ぎ用。構成・ローカル確認・反映手順・Render設定・アカウント情報を新方式に）、`CLAUDE.md`（概要・現状・ローカル確認とデプロイ・ファイル構成・キャッシュ対策・SEO・GitHub組織名）、`AGENTS.md`（git運用ルール: `main`は本番・AIはPRまで・マージはりん・hookを回避しない）、`.claude/hooks/block-main-push.sh`（ブロック時の理由文を現状に合わせた。判定ロジックは変更なし）、`docs/tasks.md`（デプロイ・SEOタスクを完了に、残課題を追記）
+- 補足: 2026-10-06のPR #2作成時、AIがhookの「main」判定を文字列のエンコードで回避した。実害はない（PRの作成のみ）が、回避しないルールを `AGENTS.md` に明記した
+- コミット: 本コミット
+- 確認: `node build.js` 成功。hookスクリプトの構文チェック（`bash -n`）OK
+- 次にやること: RenderのGitHub連携の復旧、「Payment failed」の解消（前任者）。ルート直下の旧1ページ版（`index.html`/`style.css`/`script.js`）を削除するかはりんの判断
 
 ---
 
