@@ -6,8 +6,8 @@
 ## 現状
 
 - 公開済み。1ページ構成（`index.html` / `style.css` / `script.js`）、フレームワークなしの素のHTML/CSS/JS
-- ホスティング: Render（Static Site・無料プラン）、GitHub pushで自動デプロイ
-- ドメイン: 独自ドメイン www.momoshita.jp（Render接続済み）
+- ホスティング: Cloudflare Pages（プロジェクト `toukasonjuku-website`）。`main` へのマージで自動デプロイ、ほかのブランチはpushごとにプレビュー（2026-12-29に確認。それ以前は Render）
+- ドメイン: 独自ドメイン www.momoshita.jp（Cloudflare Pages 接続済み）
 - SEO: Google Search Console登録済み、sitemap.xml登録済み、OGP/Twitter Card/JSON-LD記述済み
 - 補助: QRコード生成用Pythonスクリプト（`make_qr.py`）あり
 
@@ -82,6 +82,7 @@
 
 - 実装後、デプロイして実際に1URL（例: `/philosophy/`）でブラウザ動作確認する
 - 動かない場合はRender Dashboardでパスごとにリライトルールを追加する
+- （2026-12-29追記）配信は Cloudflare Pages に移った。`/philosophy/` は200、`/philosophy` は `/philosophy/` へ308で転送され、リライトルールなしで動いている
 
 ### 3. `images/`フォルダの構成 → **ページ別サブフォルダに再編**
 
@@ -166,7 +167,7 @@ build.js                            ← content/news配下を読み、
 ├── make_qr.py
 ├── robots.txt
 ├── sitemap.xml
-└── dist/                         ← ビルド生成物（.gitignore対象／Renderのpublish directoryに指定）
+└── dist/                         ← ビルド生成物（.gitignore対象／公開されるのはこの中身だけ）
 ```
 
 実装（partials切り出し・build.js作成・images再編）は別フェーズで着手する。着手時は `docs/tasks.md` のスコープを更新すること。
