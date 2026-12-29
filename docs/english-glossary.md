@@ -31,7 +31,9 @@
 | OUパレット | OU Palette | 決めた |
 | OUミート／OUマッチ | OU Meet / OU Match | 確認済み（りんの別リポジトリ okadai-avatar-koryu-proto の README） |
 | プレゼン練習会 | Presentation Practice | 決めた |
-| AIワークショップ／サークルコラボ／高校出張ワークショップ／外部イベント | AI Workshops / Club Collaborations / High School Workshops / External Events | 決めた |
+| AIワークショップ／サークルコラボ／高校出張ワークショップ | AI Workshops / Club Collaborations / High School Workshops | 決めた |
+| 丸五ゴム工業株式会社 | Marugo Rubber Industry Co., Ltd. | 確認した（同社の製品紹介ページ https://pr.www.ipros.com/en/marugo-rubber/information の英語表記。2026-12-29） |
+| Tech Study Lab Okayama | Tech Study Lab Okayama（日本語版でもこの表記） | 決めた（りん 2026-12-29） |
 | 岡大おいとまハッカソン | Okadai Oitoma Hackathon | 決めた |
 | おいとま（学内LLM） | Oitoma | 決めた |
 | 那須学長と語る HALLOWEEN PARTY | HALLOWEEN PARTY with President Nasu | 決めた |
